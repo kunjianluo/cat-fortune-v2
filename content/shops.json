@@ -1,11 +1,11 @@
 {
   "shops": [
     {
-      "id": "dessert-shop",
+      "id": "dessert-station",
       "name": "失眠甜品站",
       "short_name": "甜品站",
       "order": 1,
-      "description": "把睡不着的心事熬成糖水，入口甜，回味有点清醒。",
+      "description": "治愈系的甜蜜避风港，软糯梦幻的终点。",
       "door_type": "glass_slide",
       "theme_color": "pink",
       "bgm_key": "dessert_room",
@@ -16,23 +16,22 @@
       "name": "零点冰室",
       "short_name": "冰室",
       "order": 2,
-      "description": "灯管微亮，冻饮作陪，专门冷藏那些滚烫的烦恼。",
-      "door_type": "folding_glass",
+      "description": "冰火交融的港味经典，苦涩中带点温柔。",
+      "door_type": "wooden_swing",
       "theme_color": "blue",
       "bgm_key": "midnight_ice_room",
-      "npc_id": "waiter-british-shorthair"
+      "npc_id": "waiter-orange-cat"
     },
     {
-      "id": "neon-street-stall",
+      "id": "street-stall",
       "name": "霓虹大排档",
       "short_name": "大排档",
       "order": 3,
-      "description": "锅气、霓虹和猫爪声混在一起，适合把委屈炒到冒烟。",
-      "door_type": "neon_gate",
+      "description": "深夜烟火气的聚集地，热辣滚烫的转机。",
+      "door_type": "rolling_shutter",
       "theme_color": "orange",
       "bgm_key": "neon_stall",
-      "npc_id": "chef-orange-tabby"
+      "npc_id": "cook-cow-cat"
     }
   ]
 }
-

@@ -1,2 +1,29 @@
-{}
-
+{
+  "opening": {
+    "enter_button": "推门而入",
+    "master_line_1": "（哈欠）...又是这个点，又是这种味道。",
+    "master_line_2": "说吧，今晚是什么东西让你这只两脚兽消化不良？",
+    "card_prompt": "挑一张最贴近你此刻心境的牌吧。"
+  },
+  "shop": {
+    "ingredient_prompt": "你需要什么食材？",
+    "leave_label": "离开",
+    "submit_label": "选好了",
+    "insufficient_ingredients": "食材还不充足哦"
+  },
+  "sacrifice": {
+    "confirm_title": "确认献祭这两味食材吗？",
+    "confirm_body": "献上之后，猫大师会判断这份夜宵能不能翻译你的心事。",
+    "confirm_button": "献祭",
+    "cancel_button": "再想想"
+  },
+  "feedback": {
+    "acknowledge": "我知道了",
+    "take_wisdom": "把智慧带走",
+    "tear_slip": "撕掉",
+    "retry": "重新选择"
+  },
+  "collection": {
+    "duplicate_hint": "老味道，新感悟"
+  }
+}

@@ -48,7 +48,7 @@ for (const [label, count] of Object.entries(counts)) {
 console.log("");
 console.log("Summary:");
 console.log(`- Base shop map is ${counts.shops > 0 ? "started" : "empty"}.`);
-console.log(`- Core issue dataset is ${counts.issues === 0 ? "not filled yet" : "in progress"}.`);
-console.log(`- Ingredient and result text layers are ${counts.ingredients === 0 ? "placeholder-only" : "partially filled"}.`);
-console.log(`- Failure fallback layer has ${counts["failure penalties"]} sample penalty entry.`);
-
+console.log(`- Core issue dataset is ${counts.issues >= 40 ? "fully populated for V2" : counts.issues === 0 ? "not filled yet" : "in progress"}.`);
+console.log(`- Ingredient layer is ${counts.ingredients >= 18 ? "fully populated with the PRD core set" : counts.ingredients === 0 ? "placeholder-only" : "partially filled"}.`);
+console.log(`- Result text layers are ${counts["success wisdom entries"] >= counts.issues && counts.issues > 0 ? "aligned with issues" : "still incomplete"}.`);
+console.log(`- Failure fallback layer has ${counts["failure penalties"]} penalty entries.`);

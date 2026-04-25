@@ -16,10 +16,9 @@
           "type": { "type": "string" },
           "hint_a": { "type": "string" },
           "hint_b": { "type": "string" },
-          "shared_hint": { "type": "string" }
+          "shared_hint": { "type": ["string", "null"] }
         }
       }
     }
   }
 }
-

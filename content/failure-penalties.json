@@ -1,4 +1,5 @@
 {
+  "_comment": "V2 implementation scope only actively supports nonsense-slip. mud-paw and cat-hair are retained as future hooks from the PRD.",
   "failure_penalties": [
     {
       "id": "nonsense-slip",
@@ -7,8 +8,31 @@
       "return_mode": "must_close",
       "ui_type": "modal_slip",
       "requires_manual_close": true,
-      "timeout_ms": null
+      "timeout_ms": null,
+      "is_active_in_v2": true,
+      "implementation_status": "active"
+    },
+    {
+      "id": "mud-paw",
+      "name": "泥巴猫爪印",
+      "weight": 25,
+      "return_mode": "clear_all_marks",
+      "ui_type": "screen_paw_marks",
+      "requires_manual_close": true,
+      "timeout_ms": null,
+      "is_active_in_v2": false,
+      "implementation_status": "future_hook"
+    },
+    {
+      "id": "cat-hair",
+      "name": "猫毛过敏",
+      "weight": 25,
+      "return_mode": "clear_or_timeout",
+      "ui_type": "floating_cat_hair",
+      "requires_manual_close": false,
+      "timeout_ms": 15000,
+      "is_active_in_v2": false,
+      "implementation_status": "future_hook"
     }
   ]
 }
-

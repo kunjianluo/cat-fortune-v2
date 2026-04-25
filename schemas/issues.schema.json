@@ -38,7 +38,7 @@
           "riddle_text": { "type": "string" },
           "success_wisdom_id": { "type": "string" },
           "half_success_hint_id": { "type": "string" },
-          "special_case": { "type": "object" },
+          "special_case": { "type": ["object", "null"] },
           "is_live": { "type": "boolean" },
           "order": { "type": "number" }
         }
@@ -46,4 +46,3 @@
     }
   }
 }
-
