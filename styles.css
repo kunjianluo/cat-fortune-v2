@@ -1,0 +1,279 @@
+:root {
+  --night-bg: #1a1a2e;
+  --shop-gold: #f1c40f;
+  --text-white: #ecf0f1;
+  --pixel-border: 4px solid #000;
+  --panel-bg: rgba(255, 255, 255, 0.08);
+  --panel-border: 2px solid rgba(241, 196, 15, 0.85);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background-color: var(--night-bg);
+  color: var(--text-white);
+  font-family: "ZCOOL XiaoWei", "Courier New", cursive;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+#header {
+  text-align: center;
+  padding: 20px;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  border-bottom: var(--pixel-border);
+}
+
+#header h2 {
+  margin: 0;
+  color: var(--shop-gold);
+}
+
+.header-subtitle {
+  font-size: 12px;
+}
+
+#game-container {
+  flex: 1;
+  width: 100%;
+  max-width: 720px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 16px 40px;
+}
+
+#start-screen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(26, 26, 46, 0.96), rgba(10, 10, 20, 0.94));
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+.start-card {
+  width: min(100%, 460px);
+  background: rgba(0, 0, 0, 0.32);
+  border: var(--pixel-border);
+  padding: 24px;
+}
+
+.start-title {
+  text-align: center;
+  margin-bottom: 16px;
+  color: var(--shop-gold);
+  font-size: 18px;
+}
+
+.issue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.issue-btn {
+  background: none;
+  border: 2px solid var(--shop-gold);
+  color: var(--shop-gold);
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 16px;
+  width: 100%;
+}
+
+.issue-btn:hover,
+.issue-btn:focus-visible {
+  background: var(--shop-gold);
+  color: #000;
+  outline: none;
+}
+
+#cat-master {
+  font-size: 80px;
+  margin-bottom: 20px;
+  transition: transform 0.25s ease;
+}
+
+#riddle-box {
+  background: #fff;
+  color: #333;
+  padding: 15px;
+  border: var(--pixel-border);
+  width: min(86%, 560px);
+  min-height: 80px;
+  position: relative;
+  margin-bottom: 24px;
+  font-weight: bold;
+  line-height: 1.5;
+}
+
+#riddle-box::after {
+  content: "";
+  position: absolute;
+  bottom: -15px;
+  left: 20px;
+  border-left: 15px solid transparent;
+  border-right: 15px solid transparent;
+  border-top: 15px solid #000;
+}
+
+#shop-ui {
+  width: min(92%, 620px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.shop-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  background: #444;
+  color: #fff;
+  border: 2px solid #fff;
+  padding: 8px 16px;
+  cursor: pointer;
+  min-width: 92px;
+}
+
+.tab-btn.active {
+  background: var(--shop-gold);
+  color: #000;
+}
+
+.ingredient-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  background: var(--panel-bg);
+  padding: 15px;
+  border: var(--panel-border);
+}
+
+.ingredient {
+  background: #fff;
+  color: #000;
+  min-height: 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  border: 2px solid #333;
+  font-size: 12px;
+  font-weight: bold;
+  text-align: center;
+  padding: 8px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.ingredient:hover,
+.ingredient:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 2px rgba(241, 196, 15, 0.75);
+  outline: none;
+}
+
+.ingredient.selected {
+  box-shadow: 0 0 0 3px rgba(241, 196, 15, 0.95);
+  transform: translateY(-2px);
+}
+
+.hint-text {
+  text-align: center;
+  font-size: 12px;
+  color: #b7b7b7;
+}
+
+.selected-tray {
+  background: rgba(255, 255, 255, 0.06);
+  border: 2px dashed rgba(241, 196, 15, 0.65);
+  padding: 12px 14px;
+  font-size: 13px;
+}
+
+.tray-label {
+  color: var(--shop-gold);
+}
+
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  text-align: center;
+  padding: 16px;
+}
+
+.wisdom-card {
+  background: var(--shop-gold);
+  color: #000;
+  padding: 30px;
+  border: var(--pixel-border);
+  width: min(100%, 420px);
+}
+
+.food-icon {
+  font-size: 50px;
+  margin-bottom: 10px;
+}
+
+.wisdom-card hr {
+  border: 1px solid rgba(0, 0, 0, 0.45);
+}
+
+.restart-btn {
+  width: auto;
+  margin-top: 20px;
+  color: #000;
+  border-color: #000;
+}
+
+.restart-btn:hover,
+.restart-btn:focus-visible {
+  background: #000;
+  color: var(--shop-gold);
+}
+
+@media (max-width: 560px) {
+  #cat-master {
+    font-size: 64px;
+  }
+
+  .ingredient-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #riddle-box {
+    width: 100%;
+  }
+
+  #shop-ui {
+    width: 100%;
+  }
+}
