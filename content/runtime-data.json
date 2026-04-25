@@ -2,7 +2,7 @@
   "meta": {
     "project_id": "cat-fortune-v2",
     "data_version": "csv-runtime-v2-seed-entry",
-    "generated_at": "2026-04-25T13:45:14.029Z",
+    "generated_at": "2026-04-25T13:54:46.557Z",
     "generated_by": "scripts/compile-csv-to-runtime.js",
     "source_dir": "cat_fortune_csv_exports",
     "source_files": [

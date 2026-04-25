@@ -4,7 +4,7 @@ const state = {
   introLineIndex: 0,
   currentIssueId: null,
   currentSeedIssueId: null,
-  selectedIngredientIds: [],
+  selectedSlots: [null, null],
 };
 
 const introLines = [
@@ -25,7 +25,10 @@ const els = {
   riddleBox: document.getElementById("riddle-box"),
   shopTabs: document.getElementById("shop-tabs"),
   ingredients: document.getElementById("ingredients"),
-  selectedDisplay: document.getElementById("selected-display"),
+  sacrificeSlots: [
+    document.getElementById("sacrifice-slot-0"),
+    document.getElementById("sacrifice-slot-1"),
+  ],
   submitBtn: document.getElementById("submit-btn"),
   feedback: document.getElementById("feedback"),
   overlay: document.getElementById("overlay"),
@@ -107,16 +110,27 @@ function setScreen(screen) {
   els.overlay.style.display = screen === "result" ? "flex" : "none";
 }
 
-function updateSelectedTray() {
-  if (!state.selectedIngredientIds.length) {
-    els.selectedDisplay.textContent = "还没有选食材";
-  } else {
-    els.selectedDisplay.textContent = state.selectedIngredientIds
-      .map((ingredientId) => getIngredientById(ingredientId)?.name || ingredientId)
-      .join(" + ");
-  }
+function filledSlotIds() {
+  return state.selectedSlots.filter(Boolean);
+}
 
-  els.submitBtn.disabled = state.selectedIngredientIds.length !== 2;
+function updateSacrificeSlots() {
+  const filledCount = filledSlotIds().length;
+
+  state.selectedSlots.forEach((ingredientId, index) => {
+    const slot = els.sacrificeSlots[index];
+    const label = slot.querySelector(".slot-label");
+    const value = slot.querySelector(".slot-value");
+    const ingredient = ingredientId ? getIngredientById(ingredientId) : null;
+
+    label.textContent = `献祭槽 ${index + 1}`;
+    value.textContent = ingredient ? ingredient.name : "等待食材";
+    slot.classList.toggle("filled", Boolean(ingredientId));
+    slot.setAttribute("aria-label", ingredient ? `移除 ${ingredient.name}` : `献祭槽 ${index + 1}，等待食材`);
+  });
+
+  els.submitBtn.classList.toggle("ready", filledCount === 2);
+  els.submitBtn.setAttribute("aria-disabled", filledCount === 2 ? "false" : "true");
 }
 
 function animateCat() {
@@ -127,8 +141,8 @@ function animateCat() {
 }
 
 function resetSelection(message = "") {
-  state.selectedIngredientIds = [];
-  updateSelectedTray();
+  state.selectedSlots = [null, null];
+  updateSacrificeSlots();
   renderIngredients();
   els.feedback.textContent = message;
 }
@@ -168,12 +182,12 @@ function continueIntro() {
 function showSeedSelection() {
   state.currentIssueId = null;
   state.currentSeedIssueId = null;
-  state.selectedIngredientIds = [];
+  state.selectedSlots = [null, null];
   els.riddleBox.textContent = "选一个你此刻的心结，猫大师才肯开口。";
   els.feedback.textContent = "";
   els.shopTabs.innerHTML = "";
   els.ingredients.innerHTML = "";
-  updateSelectedTray();
+  updateSacrificeSlots();
   setScreen("seed_selection");
 }
 
@@ -226,7 +240,7 @@ function renderIngredients() {
     const ingredient = getIngredientById(ingredientId);
     if (!ingredient) return;
 
-    const selectedCount = state.selectedIngredientIds.filter((id) => id === ingredientId).length;
+    const selectedCount = state.selectedSlots.filter((id) => id === ingredientId).length;
     const button = document.createElement("button");
     button.className = "ingredient";
     button.type = "button";
@@ -258,7 +272,7 @@ function startGame(issueId) {
 
   state.currentIssueId = issueId;
   state.currentSeedIssueId = seedIssue.issue_id;
-  state.selectedIngredientIds = [];
+  state.selectedSlots = [null, null];
 
   setScreen("issue_play");
   const riddle = issue.riddle_text || seedIssue.riddle_text || "猫大师今天只眯着眼，不肯把谜面说完整。";
@@ -268,20 +282,30 @@ function startGame(issueId) {
 
   renderShopDisplay();
   renderIngredients();
-  updateSelectedTray();
+  updateSacrificeSlots();
 }
 
 function selectIngredient(ingredientId) {
   if (!state.currentIssueId) return;
   animateCat();
 
-  if (state.selectedIngredientIds.length >= 2) {
-    state.selectedIngredientIds = [];
+  const openSlotIndex = state.selectedSlots.findIndex((slot) => !slot);
+  if (openSlotIndex === -1) {
+    els.feedback.textContent = "两个献祭槽都满了，点槽位可以取回食材。";
+    return;
   }
 
-  state.selectedIngredientIds.push(ingredientId);
+  state.selectedSlots[openSlotIndex] = ingredientId;
   els.feedback.textContent = "";
-  updateSelectedTray();
+  updateSacrificeSlots();
+  renderIngredients();
+}
+
+function clearSacrificeSlot(slotIndex) {
+  if (!state.selectedSlots[slotIndex]) return;
+  state.selectedSlots[slotIndex] = null;
+  els.feedback.textContent = "";
+  updateSacrificeSlots();
   renderIngredients();
 }
 
@@ -301,13 +325,14 @@ function pickNonsenseSlip() {
 
 function submitSelection() {
   const issue = getIssueById(state.currentIssueId);
-  if (!issue || state.selectedIngredientIds.length !== 2) {
+  const selectedIngredientIds = filledSlotIds();
+  if (!issue || selectedIngredientIds.length !== 2) {
     els.feedback.textContent = "食材还不充足哦";
     return;
   }
 
   const recipe = issue.recipe_ingredient_ids;
-  if (recipeMatches(state.selectedIngredientIds, recipe)) {
+  if (recipeMatches(selectedIngredientIds, recipe)) {
     const wisdom = getWisdomById(issue.success_wisdom_id);
     showResult({
       title: `成功合出：${issue.food_name}`,
@@ -318,9 +343,9 @@ function submitSelection() {
     return;
   }
 
-  const matchedCount = countMatchedIngredients(state.selectedIngredientIds, recipe);
+  const matchedCount = countMatchedIngredients(selectedIngredientIds, recipe);
   if (matchedCount === 1) {
-    const matchedIngredientId = state.selectedIngredientIds.find((ingredientId) => recipe.includes(ingredientId));
+    const matchedIngredientId = selectedIngredientIds.find((ingredientId) => recipe.includes(ingredientId));
     showResult({
       title: "差一点就对了",
       body: getHalfSuccessText(issue, matchedIngredientId),
@@ -362,11 +387,14 @@ async function init() {
     setScreen("opening");
     state.data = await loadGameData();
     renderIssueButtons();
-    updateSelectedTray();
+    updateSacrificeSlots();
     els.enterDoorBtn.disabled = false;
     els.openingStatus.textContent = "雨还在下，门已经虚掩。";
     els.enterDoorBtn.addEventListener("click", startIntro);
     els.catIntroScreen.addEventListener("click", continueIntro);
+    els.sacrificeSlots.forEach((slot, index) => {
+      slot.addEventListener("click", () => clearSacrificeSlot(index));
+    });
     els.submitBtn.addEventListener("click", submitSelection);
     els.retryBtn.addEventListener("click", retryCurrentIssue);
     els.restartBtn.addEventListener("click", restartGame);

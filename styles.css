@@ -470,20 +470,74 @@ body {
   color: #b7b7b7;
 }
 
-.selected-tray {
-  background: rgba(255, 255, 255, 0.06);
-  border: 2px dashed rgba(241, 196, 15, 0.65);
-  padding: 12px 14px;
-  font-size: 13px;
+.sacrifice-area {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
 
-.tray-label {
+.sacrifice-slot {
+  min-height: 72px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 2px dashed rgba(241, 196, 15, 0.68);
+  color: var(--text-white);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 12px;
+  text-align: center;
+  font: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease, background 0.15s ease;
+}
+
+.sacrifice-slot:hover,
+.sacrifice-slot:focus-visible {
+  border-color: var(--shop-gold);
+  box-shadow: 0 0 0 2px rgba(241, 196, 15, 0.35);
+  outline: none;
+}
+
+.sacrifice-slot.filled {
+  background: rgba(241, 196, 15, 0.12);
+  border-style: solid;
+  box-shadow: inset 0 0 18px rgba(241, 196, 15, 0.12);
+  transform: translateY(-1px);
+}
+
+.slot-label {
   color: var(--shop-gold);
+  font-size: 12px;
 }
 
-.submit-btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
+.slot-value {
+  font-size: 16px;
+  font-weight: bold;
+  line-height: 1.25;
+}
+
+.submit-btn {
+  opacity: 0.58;
+}
+
+.submit-btn[aria-disabled="true"] {
+  background: none;
+  color: var(--shop-gold);
+  cursor: pointer;
+}
+
+.submit-btn[aria-disabled="true"]:hover,
+.submit-btn[aria-disabled="true"]:focus-visible {
+  background: none;
+  color: var(--shop-gold);
+  box-shadow: none;
+}
+
+.submit-btn.ready {
+  opacity: 1;
+  background: rgba(241, 196, 15, 0.14);
+  box-shadow: 0 0 16px rgba(241, 196, 15, 0.28);
 }
 
 .feedback {

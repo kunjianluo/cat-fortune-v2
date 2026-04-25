@@ -52,12 +52,18 @@
     <div id="shop-ui">
       <div class="shop-tabs" id="shop-tabs"></div>
       <div id="ingredients" class="ingredient-grid"></div>
-      <div class="hint-text">（提示：依次点击两种食材，再提交献祭）</div>
-      <div id="selected-tray" class="selected-tray" aria-live="polite">
-        <span class="tray-label">你的小托盘：</span>
-        <span id="selected-display">还没有选食材</span>
+      <div class="hint-text">（提示：点击食材放入献祭槽；点击槽位可以取回）</div>
+      <div id="sacrifice-area" class="sacrifice-area" aria-live="polite">
+        <button class="sacrifice-slot" id="sacrifice-slot-0" type="button" data-slot-index="0">
+          <span class="slot-label">献祭槽 1</span>
+          <span class="slot-value">等待食材</span>
+        </button>
+        <button class="sacrifice-slot" id="sacrifice-slot-1" type="button" data-slot-index="1">
+          <span class="slot-label">献祭槽 2</span>
+          <span class="slot-value">等待食材</span>
+        </button>
       </div>
-      <button class="issue-btn submit-btn" id="submit-btn" type="button" disabled>献祭</button>
+      <button class="issue-btn submit-btn" id="submit-btn" type="button" aria-disabled="true">选好了</button>
       <div id="feedback" class="feedback" aria-live="polite"></div>
     </div>
   </div>
