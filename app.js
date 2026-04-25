@@ -1,6 +1,7 @@
 const state = {
   data: null,
   currentIssueId: null,
+  currentSeedIssueId: null,
   selectedIngredientIds: [],
 };
 
@@ -34,6 +35,10 @@ function getIssueById(issueId) {
   return state.data.issues.find((issue) => issue.id === issueId);
 }
 
+function getSeedIssueById(issueId) {
+  return state.data.seed_issues.find((issue) => issue.issue_id === issueId);
+}
+
 function getShopById(shopId) {
   return state.data.shops.find((shop) => shop.id === shopId);
 }
@@ -43,11 +48,11 @@ function getIngredientById(ingredientId) {
 }
 
 function getHintById(hintId) {
-  return state.data.halfSuccessHints.find((hint) => hint.id === hintId);
+  return state.data.half_success_hints.find((hint) => hint.id === hintId);
 }
 
 function getWisdomById(wisdomId) {
-  return state.data.successWisdom.find((wisdom) => wisdom.id === wisdomId);
+  return state.data.success_wisdom.find((wisdom) => wisdom.id === wisdomId);
 }
 
 function countItems(items) {
@@ -85,7 +90,9 @@ function updateSelectedTray() {
   if (!state.selectedIngredientIds.length) {
     els.selectedDisplay.textContent = "还没有选食材";
   } else {
-    els.selectedDisplay.textContent = state.selectedIngredientIds.join(" + ");
+    els.selectedDisplay.textContent = state.selectedIngredientIds
+      .map((ingredientId) => getIngredientById(ingredientId)?.name || ingredientId)
+      .join(" + ");
   }
 
   els.submitBtn.disabled = state.selectedIngredientIds.length !== 2;
@@ -108,20 +115,41 @@ function resetSelection(message = "") {
 function renderIssueButtons() {
   els.issueButtons.innerHTML = "";
 
-  state.data.issues.forEach((issue) => {
+  state.data.seed_issues.forEach((seedIssue) => {
     const button = document.createElement("button");
     button.className = "issue-btn";
     button.type = "button";
-    button.textContent = issue.displayTitle;
-    button.addEventListener("click", () => startGame(issue.id));
+    button.dataset.issueId = seedIssue.issue_id;
+    button.textContent = seedIssue.title;
+    button.addEventListener("click", () => startGame(seedIssue.issue_id));
     els.issueButtons.appendChild(button);
   });
 }
 
+function getCurrentPlayContext() {
+  const issue = getIssueById(state.currentIssueId);
+  const seedIssue = getSeedIssueById(state.currentSeedIssueId || state.currentIssueId);
+  const shopId = seedIssue?.shop_id || issue?.shop_id || "";
+  const shop = getShopById(shopId);
+  const recipeIngredientIds = issue?.recipe_ingredient_ids || seedIssue?.recipe_ingredient_ids || [];
+  const availableIngredientIds = seedIssue
+    ? uniqueIngredientIds([
+      ...((shopId && state.data.ingredients_by_shop[shopId]) || []),
+      ...recipeIngredientIds,
+    ])
+    : uniqueIngredientIds(issue?.available_ingredient_ids || recipeIngredientIds);
+
+  return { issue, seedIssue, shop, shopId, recipeIngredientIds, availableIngredientIds };
+}
+
+function uniqueIngredientIds(ingredientIds) {
+  return Array.from(new Set(ingredientIds.filter(Boolean)));
+}
+
 function renderShopDisplay() {
   els.shopTabs.innerHTML = "";
-  const issue = getIssueById(state.currentIssueId);
-  const shop = getShopById(issue.shopId);
+  const { shop } = getCurrentPlayContext();
+  if (!shop) return;
 
   const card = document.createElement("div");
   card.className = "shop-card";
@@ -133,17 +161,17 @@ function renderShopDisplay() {
   desc.textContent = shop.description;
   const meta = document.createElement("div");
   meta.className = "shop-meta";
-  meta.textContent = `店员：${shop.npc} / 门型：${shop.doorType}`;
+  meta.textContent = `店员：${shop.npc} / 门型：${shop.door_type}`;
   card.append(name, desc, meta);
   els.shopTabs.appendChild(card);
 }
 
 function renderIngredients() {
   els.ingredients.innerHTML = "";
-  const issue = getIssueById(state.currentIssueId);
+  const { issue, availableIngredientIds } = getCurrentPlayContext();
   if (!issue) return;
 
-  issue.availableIngredientIds.forEach((ingredientId) => {
+  availableIngredientIds.forEach((ingredientId) => {
     const ingredient = getIngredientById(ingredientId);
     if (!ingredient) return;
 
@@ -173,12 +201,18 @@ function renderIngredients() {
 }
 
 function startGame(issueId) {
+  const seedIssue = getSeedIssueById(issueId);
   const issue = getIssueById(issueId);
+  if (!seedIssue || !issue) return;
+
   state.currentIssueId = issueId;
+  state.currentSeedIssueId = seedIssue.issue_id;
   state.selectedIngredientIds = [];
 
   els.startScreen.style.display = "none";
-  els.riddleBox.textContent = `当前心结：${issue.displayTitle}。请在 ${getShopById(issue.shopId).name} 选择两味食材献祭。`;
+  const riddle = issue.riddle_text || seedIssue.riddle_text || "猫大师今天只眯着眼，不肯把谜面说完整。";
+  const shop = getShopById(seedIssue.shop_id || issue.shop_id);
+  els.riddleBox.textContent = `当前心结：${seedIssue.title}\n${riddle}\n去 ${shop?.name || seedIssue.shop_name} 选择两味食材献祭。`;
   els.feedback.textContent = "";
 
   renderShopDisplay();
@@ -201,14 +235,14 @@ function selectIngredient(ingredientId) {
 }
 
 function getHalfSuccessText(issue, matchedIngredientId) {
-  const hint = getHintById(issue.halfSuccessHintId);
+  const hint = getHintById(issue.half_success_hint_id);
   if (!hint) return "猫大师眯起眼：有一味对了，但话还没说完整。";
-  if (hint.type === "shared") return hint.sharedHint || hint.matches[0]?.text || "有一味对了。";
-  return hint.matches.find((match) => match.ingredientId === matchedIngredientId)?.text || hint.matches[0]?.text || "有一味对了。";
+  if (hint.type === "shared") return hint.shared_hint || hint.matches[0]?.text || "有一味对了。";
+  return hint.matches.find((match) => match.ingredient_id === matchedIngredientId)?.text || hint.matches[0]?.text || "有一味对了。";
 }
 
 function pickNonsenseSlip() {
-  const slips = state.data.nonsenseSlips;
+  const slips = state.data.nonsense_slips;
   if (!slips.length) return "猫咪打了个哈欠，你什么也没得到。";
   const index = Math.floor(Math.random() * slips.length);
   return slips[index].text;
@@ -221,11 +255,11 @@ function submitSelection() {
     return;
   }
 
-  const recipe = issue.recipeIngredientIds;
+  const recipe = issue.recipe_ingredient_ids;
   if (recipeMatches(state.selectedIngredientIds, recipe)) {
-    const wisdom = getWisdomById(issue.successWisdomId);
+    const wisdom = getWisdomById(issue.success_wisdom_id);
     showResult({
-      title: `成功合出：${issue.foodName}`,
+      title: `成功合出：${issue.food_name}`,
       body: wisdom ? wisdom.text : "猫大师点点头，但这份智慧还没写好。",
       icon: "🍜",
       mode: "success",
@@ -268,10 +302,11 @@ function retryCurrentIssue() {
 
 function restartGame() {
   state.currentIssueId = null;
+  state.currentSeedIssueId = null;
   state.selectedIngredientIds = [];
   els.overlay.style.display = "none";
   els.startScreen.style.display = "flex";
-  els.riddleBox.textContent = "正在等待猫大师发问……";
+  els.riddleBox.textContent = "选一个你此刻的心结，猫大师才肯开口。";
   els.feedback.textContent = "";
   els.shopTabs.innerHTML = "";
   els.ingredients.innerHTML = "";
