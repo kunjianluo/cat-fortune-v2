@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>大馋猫深夜占卜屋 - V1</title>
+  <title>大馋猫：深夜占卜 - V2</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <div id="header">
-    <h2>大馋猫深夜占卜屋</h2>
-    <div class="header-subtitle">—— 选一个你此刻的“心结” ——</div>
+    <h2>大馋猫：深夜占卜</h2>
+    <div class="header-subtitle">CSV 驱动的 V2 基线</div>
   </div>
 
   <div id="game-container">
@@ -26,11 +26,13 @@
     <div id="shop-ui">
       <div class="shop-tabs" id="shop-tabs"></div>
       <div id="ingredients" class="ingredient-grid"></div>
-      <div class="hint-text">（提示：依次点击两种食材进行合成）</div>
+      <div class="hint-text">（提示：依次点击两种食材，再提交献祭）</div>
       <div id="selected-tray" class="selected-tray" aria-live="polite">
         <span class="tray-label">你的小托盘：</span>
         <span id="selected-display">还没有选食材</span>
       </div>
+      <button class="issue-btn submit-btn" id="submit-btn" type="button" disabled>献祭</button>
+      <div id="feedback" class="feedback" aria-live="polite"></div>
     </div>
   </div>
 
@@ -40,6 +42,7 @@
       <h3 id="food-name">获得食物</h3>
       <hr />
       <p id="wisdom-text">猫咪智慧加载中...</p>
+      <button class="issue-btn restart-btn" id="retry-btn" type="button">再试一次</button>
       <button class="issue-btn restart-btn" id="restart-btn">再卜一卦</button>
     </div>
   </div>

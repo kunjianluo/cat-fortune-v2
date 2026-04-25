@@ -1,0 +1,2678 @@
+{
+  "meta": {
+    "projectId": "cat-fortune-v2",
+    "dataVersion": "csv-runtime-v1",
+    "generatedBy": "scripts/compile-csv-to-runtime.js",
+    "sourceDir": "cat_fortune_csv_exports",
+    "sourceFiles": [
+      "cat_fortune_shops.csv",
+      "cat_fortune_ingredients.csv",
+      "cat_fortune_issue_master_compact.csv",
+      "cat_fortune_recipes_and_half_success_hints.csv",
+      "cat_fortune_success_wisdom.csv",
+      "cat_fortune_nonsense_slips.csv"
+    ],
+    "notes": [
+      "CSV files are editable source data; this JSON is generated runtime data for the static front-end.",
+      "Issue shop mapping is derived from ingredient_a because the CSV source does not include an explicit issue shop field."
+    ],
+    "warnings": [
+      "Q24 recipe spans shops (柠檬片/ice-room, 芒果/dessert-station); mapped to ice-room and added both recipe ingredients to playable list.",
+      "Q35 recipe spans shops (姜汁/dessert-station, 萝卜/street-stall); mapped to dessert-station and added both recipe ingredients to playable list.",
+      "Q37 recipe spans shops (萝卜/street-stall, 柠檬片/ice-room); mapped to street-stall and added both recipe ingredients to playable list."
+    ]
+  },
+  "shops": [
+    {
+      "id": "dessert-station",
+      "name": "失眠甜品站",
+      "shortName": "甜品站",
+      "description": "治愈系的甜蜜避风港，软糯梦幻的终点。",
+      "npc": "布偶猫",
+      "doorType": "玻璃推拉门",
+      "ingredientIds": [
+        "汤圆",
+        "姜汁",
+        "芒果",
+        "椰浆",
+        "柚子",
+        "西米"
+      ],
+      "order": 1
+    },
+    {
+      "id": "ice-room",
+      "name": "零点冰室",
+      "shortName": "冰室",
+      "description": "冰火交融的港味经典，苦涩中带点温柔。",
+      "npc": "橘猫",
+      "doorType": "木质平推门",
+      "ingredientIds": [
+        "咖啡豆",
+        "黑白淡奶",
+        "浓茶",
+        "柠檬片",
+        "菠萝包底",
+        "黄油"
+      ],
+      "order": 2
+    },
+    {
+      "id": "street-stall",
+      "name": "霓虹大排档",
+      "shortName": "大排档",
+      "description": "深夜烟火气的聚集地，热辣滚烫的转机。",
+      "npc": "奶牛猫",
+      "doorType": "金属卷闸门",
+      "ingredientIds": [
+        "肠粉",
+        "咖喱酱",
+        "粗面",
+        "鱼蛋",
+        "牛腩",
+        "萝卜"
+      ],
+      "order": 3
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "咖啡豆",
+      "name": "咖啡豆",
+      "description": "极度的清醒，用来切断深夜谎言。",
+      "shopId": "ice-room",
+      "shopName": "冰室",
+      "order": 1
+    },
+    {
+      "id": "黑白淡奶",
+      "name": "黑白淡奶",
+      "description": "温柔的假面，掩盖了生活苦底。",
+      "shopId": "ice-room",
+      "shopName": "冰室",
+      "order": 2
+    },
+    {
+      "id": "浓茶",
+      "name": "浓茶",
+      "description": "经过八次撞击，锁住陈年苦涩。",
+      "shopId": "ice-room",
+      "shopName": "冰室",
+      "order": 3
+    },
+    {
+      "id": "柠檬片",
+      "name": "柠檬片",
+      "description": "尖刻的酸，给真相加一点锋芒。",
+      "shopId": "ice-room",
+      "shopName": "冰室",
+      "order": 4
+    },
+    {
+      "id": "菠萝包底",
+      "name": "菠萝包底",
+      "description": "甜美酥脆，是面具最好的外壳。",
+      "shopId": "ice-room",
+      "shopName": "冰室",
+      "order": 5
+    },
+    {
+      "id": "黄油",
+      "name": "黄油",
+      "description": "厚重危险，让安稳跳进黏腻里。",
+      "shopId": "ice-room",
+      "shopName": "冰室",
+      "order": 6
+    },
+    {
+      "id": "肠粉",
+      "name": "肠粉",
+      "description": "洁白单调，空虚需要苍白来填。",
+      "shopId": "street-stall",
+      "shopName": "大排档",
+      "order": 7
+    },
+    {
+      "id": "咖喱酱",
+      "name": "咖喱酱",
+      "description": "浓稠脏酱汁，让平凡瞬间堕落。",
+      "shopId": "street-stall",
+      "shopName": "大排档",
+      "order": 8
+    },
+    {
+      "id": "粗面",
+      "name": "粗面",
+      "description": "基础碳水，是机械续命的链条。",
+      "shopId": "street-stall",
+      "shopName": "大排档",
+      "order": 9
+    },
+    {
+      "id": "鱼蛋",
+      "name": "鱼蛋",
+      "description": "没脑子的肉球，意义由你自己加。",
+      "shopId": "street-stall",
+      "shopName": "大排档",
+      "order": 10
+    },
+    {
+      "id": "牛腩",
+      "name": "牛腩",
+      "description": "难嚼的油脂，负重前行的代价。",
+      "shopId": "street-stall",
+      "shopName": "大排档",
+      "order": 11
+    },
+    {
+      "id": "萝卜",
+      "name": "萝卜",
+      "description": "吸油的根茎，卑微地吸附着欲望。",
+      "shopId": "street-stall",
+      "shopName": "大排档",
+      "order": 12
+    },
+    {
+      "id": "汤圆",
+      "name": "汤圆",
+      "description": "假装圆满，包裹着黏糊糊的拥抱。",
+      "shopId": "dessert-station",
+      "shopName": "甜品站",
+      "order": 13
+    },
+    {
+      "id": "姜汁",
+      "name": "姜汁",
+      "description": "滚烫辛辣，让眼眶发热的冲撞。",
+      "shopId": "dessert-station",
+      "shopName": "甜品站",
+      "order": 14
+    },
+    {
+      "id": "芒果",
+      "name": "芒果",
+      "description": "金色香气，熟透到腐烂的美梦。",
+      "shopId": "dessert-station",
+      "shopName": "甜品站",
+      "order": 15
+    },
+    {
+      "id": "椰浆",
+      "name": "椰浆",
+      "description": "纯白海洋，溺死在醇厚柔情里。",
+      "shopId": "dessert-station",
+      "shopName": "甜品站",
+      "order": 16
+    },
+    {
+      "id": "柚子",
+      "name": "柚子",
+      "description": "苦涩外皮，剥开后才见酸楚心。",
+      "shopId": "dessert-station",
+      "shopName": "甜品站",
+      "order": 17
+    },
+    {
+      "id": "西米",
+      "name": "西米",
+      "description": "透明碎片，孤独需要它们作伴。",
+      "shopId": "dessert-station",
+      "shopName": "甜品站",
+      "order": 18
+    }
+  ],
+  "ingredientsByShop": {
+    "ice-room": [
+      "咖啡豆",
+      "黑白淡奶",
+      "浓茶",
+      "柠檬片",
+      "菠萝包底",
+      "黄油"
+    ],
+    "street-stall": [
+      "肠粉",
+      "咖喱酱",
+      "粗面",
+      "鱼蛋",
+      "牛腩",
+      "萝卜"
+    ],
+    "dessert-station": [
+      "汤圆",
+      "姜汁",
+      "芒果",
+      "椰浆",
+      "柚子",
+      "西米"
+    ]
+  },
+  "issues": [
+    {
+      "id": "Q01",
+      "displayTitle": "Q01 · 热奶茶",
+      "shopId": "ice-room",
+      "recipeId": "Q01",
+      "halfSuccessHintId": "hint-Q01",
+      "successWisdomId": "wisdom-Q01",
+      "foodName": "热奶茶",
+      "recipeIngredientIds": [
+        "咖啡豆",
+        "黑白淡奶"
+      ],
+      "availableIngredientIds": [
+        "咖啡豆",
+        "黑白淡奶",
+        "浓茶",
+        "柠檬片",
+        "菠萝包底",
+        "黄油"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q02",
+      "displayTitle": "Q02 · 咖喱肠粉",
+      "shopId": "street-stall",
+      "recipeId": "Q02",
+      "halfSuccessHintId": "hint-Q02",
+      "successWisdomId": "wisdom-Q02",
+      "foodName": "咖喱肠粉",
+      "recipeIngredientIds": [
+        "肠粉",
+        "咖喱酱"
+      ],
+      "availableIngredientIds": [
+        "肠粉",
+        "咖喱酱",
+        "粗面",
+        "鱼蛋",
+        "牛腩",
+        "萝卜"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q03",
+      "displayTitle": "Q03 · 鱼蛋粗面",
+      "shopId": "street-stall",
+      "recipeId": "Q03",
+      "halfSuccessHintId": "hint-Q03",
+      "successWisdomId": "wisdom-Q03",
+      "foodName": "鱼蛋粗面",
+      "recipeIngredientIds": [
+        "粗面",
+        "鱼蛋"
+      ],
+      "availableIngredientIds": [
+        "肠粉",
+        "咖喱酱",
+        "粗面",
+        "鱼蛋",
+        "牛腩",
+        "萝卜"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q04",
+      "displayTitle": "Q04 · 双拼碳水",
+      "shopId": "street-stall",
+      "recipeId": "Q04",
+      "halfSuccessHintId": "hint-Q04",
+      "successWisdomId": "wisdom-Q04",
+      "foodName": "双拼碳水",
+      "recipeIngredientIds": [
+        "粗面",
+        "肠粉"
+      ],
+      "availableIngredientIds": [
+        "肠粉",
+        "咖喱酱",
+        "粗面",
+        "鱼蛋",
+        "牛腩",
+        "萝卜"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q05",
+      "displayTitle": "Q05 · 冻柠茶",
+      "shopId": "ice-room",
+      "recipeId": "Q05",
+      "halfSuccessHintId": "hint-Q05",
+      "successWisdomId": "wisdom-Q05",
+      "foodName": "冻柠茶",
+      "recipeIngredientIds": [
+        "柠檬片",
+        "浓茶"
+      ],
+      "availableIngredientIds": [
+        "咖啡豆",
+        "黑白淡奶",
+        "浓茶",
+        "柠檬片",
+        "菠萝包底",
+        "黄油"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q06",
+      "displayTitle": "Q06 · 菠萝油套餐",
+      "shopId": "ice-room",
+      "recipeId": "Q06",
+      "halfSuccessHintId": "hint-Q06",
+      "successWisdomId": "wisdom-Q06",
+      "foodName": "菠萝油套餐",
+      "recipeIngredientIds": [
+        "浓茶",
+        "菠萝包底"
+      ],
+      "availableIngredientIds": [
+        "咖啡豆",
+        "黑白淡奶",
+        "浓茶",
+        "柠檬片",
+        "菠萝包底",
+        "黄油"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q07",
+      "displayTitle": "Q07 · 冰火菠萝油",
+      "shopId": "ice-room",
+      "recipeId": "Q07",
+      "halfSuccessHintId": "hint-Q07",
+      "successWisdomId": "wisdom-Q07",
+      "foodName": "冰火菠萝油",
+      "recipeIngredientIds": [
+        "菠萝包底",
+        "黄油"
+      ],
+      "availableIngredientIds": [
+        "咖啡豆",
+        "黑白淡奶",
+        "浓茶",
+        "柠檬片",
+        "菠萝包底",
+        "黄油"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q08",
+      "displayTitle": "Q08 · 鸳鸯奶茶",
+      "shopId": "ice-room",
+      "recipeId": "Q08",
+      "halfSuccessHintId": "hint-Q08",
+      "successWisdomId": "wisdom-Q08",
+      "foodName": "鸳鸯奶茶",
+      "recipeIngredientIds": [
+        "浓茶",
+        "咖啡豆"
+      ],
+      "availableIngredientIds": [
+        "咖啡豆",
+        "黑白淡奶",
+        "浓茶",
+        "柠檬片",
+        "菠萝包底",
+        "黄油"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q09",
+      "displayTitle": "Q09 · 姜汁汤圆",
+      "shopId": "dessert-station",
+      "recipeId": "Q09",
+      "halfSuccessHintId": "hint-Q09",
+      "successWisdomId": "wisdom-Q09",
+      "foodName": "姜汁汤圆",
+      "recipeIngredientIds": [
+        "汤圆",
+        "姜汁"
+      ],
+      "availableIngredientIds": [
+        "汤圆",
+        "姜汁",
+        "芒果",
+        "椰浆",
+        "柚子",
+        "西米"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q10",
+      "displayTitle": "Q10 · 咖喱鱼蛋",
+      "shopId": "street-stall",
+      "recipeId": "Q10",
+      "halfSuccessHintId": "hint-Q10",
+      "successWisdomId": "wisdom-Q10",
+      "foodName": "咖喱鱼蛋",
+      "recipeIngredientIds": [
+        "鱼蛋",
+        "咖喱酱"
+      ],
+      "availableIngredientIds": [
+        "肠粉",
+        "咖喱酱",
+        "粗面",
+        "鱼蛋",
+        "牛腩",
+        "萝卜"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q11",
+      "displayTitle": "Q11 · 芒果椰汁西米露",
+      "shopId": "dessert-station",
+      "recipeId": "Q11",
+      "halfSuccessHintId": "hint-Q11",
+      "successWisdomId": "wisdom-Q11",
+      "foodName": "芒果椰汁西米露",
+      "recipeIngredientIds": [
+        "芒果",
+        "椰浆"
+      ],
+      "availableIngredientIds": [
+        "汤圆",
+        "姜汁",
+        "芒果",
+        "椰浆",
+        "柚子",
+        "西米"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q12",
+      "displayTitle": "Q12 · 萝卜牛腩",
+      "shopId": "street-stall",
+      "recipeId": "Q12",
+      "halfSuccessHintId": "hint-Q12",
+      "successWisdomId": "wisdom-Q12",
+      "foodName": "萝卜牛腩",
+      "recipeIngredientIds": [
+        "牛腩",
+        "萝卜"
+      ],
+      "availableIngredientIds": [
+        "肠粉",
+        "咖喱酱",
+        "粗面",
+        "鱼蛋",
+        "牛腩",
+        "萝卜"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q13",
+      "displayTitle": "Q13 · 炖萝卜牛腩",
+      "shopId": "street-stall",
+      "recipeId": "Q13",
+      "halfSuccessHintId": "hint-Q13",
+      "successWisdomId": "wisdom-Q13",
+      "foodName": "炖萝卜牛腩",
+      "recipeIngredientIds": [
+        "萝卜",
+        "牛腩"
+      ],
+      "availableIngredientIds": [
+        "肠粉",
+        "咖喱酱",
+        "粗面",
+        "鱼蛋",
+        "牛腩",
+        "萝卜"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q14",
+      "displayTitle": "Q14 · 斋肠萝卜糕",
+      "shopId": "street-stall",
+      "recipeId": "Q14",
+      "halfSuccessHintId": "hint-Q14",
+      "successWisdomId": "wisdom-Q14",
+      "foodName": "斋肠萝卜糕",
+      "recipeIngredientIds": [
+        "肠粉",
+        "萝卜"
+      ],
+      "availableIngredientIds": [
+        "肠粉",
+        "咖喱酱",
+        "粗面",
+        "鱼蛋",
+        "牛腩",
+        "萝卜"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q15",
+      "displayTitle": "Q15 · 咸柠七",
+      "shopId": "ice-room",
+      "recipeId": "Q15",
+      "halfSuccessHintId": "hint-Q15",
+      "successWisdomId": "wisdom-Q15",
+      "foodName": "咸柠七",
+      "recipeIngredientIds": [
+        "浓茶",
+        "柠檬片"
+      ],
+      "availableIngredientIds": [
+        "咖啡豆",
+        "黑白淡奶",
+        "浓茶",
+        "柠檬片",
+        "菠萝包底",
+        "黄油"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q16",
+      "displayTitle": "Q16 · 柚子西米露",
+      "shopId": "dessert-station",
+      "recipeId": "Q16",
+      "halfSuccessHintId": "hint-Q16",
+      "successWisdomId": "wisdom-Q16",
+      "foodName": "柚子西米露",
+      "recipeIngredientIds": [
+        "柚子",
+        "西米"
+      ],
+      "availableIngredientIds": [
+        "汤圆",
+        "姜汁",
+        "芒果",
+        "椰浆",
+        "柚子",
+        "西米"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q17",
+      "displayTitle": "Q17 · 椰汁汤圆",
+      "shopId": "dessert-station",
+      "recipeId": "Q17",
+      "halfSuccessHintId": "hint-Q17",
+      "successWisdomId": "wisdom-Q17",
+      "foodName": "椰汁汤圆",
+      "recipeIngredientIds": [
+        "椰浆",
+        "汤圆"
+      ],
+      "availableIngredientIds": [
+        "汤圆",
+        "姜汁",
+        "芒果",
+        "椰浆",
+        "柚子",
+        "西米"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q18",
+      "displayTitle": "Q18 · 苦鸳鸯",
+      "shopId": "ice-room",
+      "recipeId": "Q18",
+      "halfSuccessHintId": "hint-Q18",
+      "successWisdomId": "wisdom-Q18",
+      "foodName": "苦鸳鸯",
+      "recipeIngredientIds": [
+        "浓茶",
+        "咖啡豆"
+      ],
+      "availableIngredientIds": [
+        "咖啡豆",
+        "黑白淡奶",
+        "浓茶",
+        "柠檬片",
+        "菠萝包底",
+        "黄油"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q19",
+      "displayTitle": "Q19 · 芒果汤圆",
+      "shopId": "dessert-station",
+      "recipeId": "Q19",
+      "halfSuccessHintId": "hint-Q19",
+      "successWisdomId": "wisdom-Q19",
+      "foodName": "芒果汤圆",
+      "recipeIngredientIds": [
+        "汤圆",
+        "芒果"
+      ],
+      "availableIngredientIds": [
+        "汤圆",
+        "姜汁",
+        "芒果",
+        "椰浆",
+        "柚子",
+        "西米"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q20",
+      "displayTitle": "Q20 · 姜芒撞奶",
+      "shopId": "dessert-station",
+      "recipeId": "Q20",
+      "halfSuccessHintId": "hint-Q20",
+      "successWisdomId": "wisdom-Q20",
+      "foodName": "姜芒撞奶",
+      "recipeIngredientIds": [
+        "姜汁",
+        "芒果"
+      ],
+      "availableIngredientIds": [
+        "汤圆",
+        "姜汁",
+        "芒果",
+        "椰浆",
+        "柚子",
+        "西米"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q21",
+      "displayTitle": "Q21 · 黄金菠萝油",
+      "shopId": "ice-room",
+      "recipeId": "Q21",
+      "halfSuccessHintId": "hint-Q21",
+      "successWisdomId": "wisdom-Q21",
+      "foodName": "黄金菠萝油",
+      "recipeIngredientIds": [
+        "菠萝包底",
+        "黄油"
+      ],
+      "availableIngredientIds": [
+        "咖啡豆",
+        "黑白淡奶",
+        "浓茶",
+        "柠檬片",
+        "菠萝包底",
+        "黄油"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q22",
+      "displayTitle": "Q22 · 椰汁西米露",
+      "shopId": "dessert-station",
+      "recipeId": "Q22",
+      "halfSuccessHintId": "hint-Q22",
+      "successWisdomId": "wisdom-Q22",
+      "foodName": "椰汁西米露",
+      "recipeIngredientIds": [
+        "西米",
+        "椰浆"
+      ],
+      "availableIngredientIds": [
+        "汤圆",
+        "姜汁",
+        "芒果",
+        "椰浆",
+        "柚子",
+        "西米"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q23",
+      "displayTitle": "Q23 · 牛腩捞面",
+      "shopId": "street-stall",
+      "recipeId": "Q23",
+      "halfSuccessHintId": "hint-Q23",
+      "successWisdomId": "wisdom-Q23",
+      "foodName": "牛腩捞面",
+      "recipeIngredientIds": [
+        "粗面",
+        "牛腩"
+      ],
+      "availableIngredientIds": [
+        "肠粉",
+        "咖喱酱",
+        "粗面",
+        "鱼蛋",
+        "牛腩",
+        "萝卜"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q24",
+      "displayTitle": "Q24 · 柠香芒果",
+      "shopId": "ice-room",
+      "recipeId": "Q24",
+      "halfSuccessHintId": "hint-Q24",
+      "successWisdomId": "wisdom-Q24",
+      "foodName": "柠香芒果",
+      "recipeIngredientIds": [
+        "柠檬片",
+        "芒果"
+      ],
+      "availableIngredientIds": [
+        "咖啡豆",
+        "黑白淡奶",
+        "浓茶",
+        "柠檬片",
+        "菠萝包底",
+        "黄油",
+        "芒果"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a-with-cross-shop-playable-list"
+      }
+    },
+    {
+      "id": "Q25",
+      "displayTitle": "Q25 · 丝袜奶茶",
+      "shopId": "ice-room",
+      "recipeId": "Q25",
+      "halfSuccessHintId": "hint-Q25",
+      "successWisdomId": "wisdom-Q25",
+      "foodName": "丝袜奶茶",
+      "recipeIngredientIds": [
+        "浓茶",
+        "黑白淡奶"
+      ],
+      "availableIngredientIds": [
+        "咖啡豆",
+        "黑白淡奶",
+        "浓茶",
+        "柠檬片",
+        "菠萝包底",
+        "黄油"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q26",
+      "displayTitle": "Q26 · 鱼蛋粉",
+      "shopId": "street-stall",
+      "recipeId": "Q26",
+      "halfSuccessHintId": "hint-Q26",
+      "successWisdomId": "wisdom-Q26",
+      "foodName": "鱼蛋粉",
+      "recipeIngredientIds": [
+        "粗面",
+        "鱼蛋"
+      ],
+      "availableIngredientIds": [
+        "肠粉",
+        "咖喱酱",
+        "粗面",
+        "鱼蛋",
+        "牛腩",
+        "萝卜"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q27",
+      "displayTitle": "Q27 · 柠啡",
+      "shopId": "ice-room",
+      "recipeId": "Q27",
+      "halfSuccessHintId": "hint-Q27",
+      "successWisdomId": "wisdom-Q27",
+      "foodName": "柠啡",
+      "recipeIngredientIds": [
+        "咖啡豆",
+        "柠檬片"
+      ],
+      "availableIngredientIds": [
+        "咖啡豆",
+        "黑白淡奶",
+        "浓茶",
+        "柠檬片",
+        "菠萝包底",
+        "黄油"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q28",
+      "displayTitle": "Q28 · 姜汁汤圆",
+      "shopId": "dessert-station",
+      "recipeId": "Q28",
+      "halfSuccessHintId": "hint-Q28",
+      "successWisdomId": "wisdom-Q28",
+      "foodName": "姜汁汤圆",
+      "recipeIngredientIds": [
+        "姜汁",
+        "汤圆"
+      ],
+      "availableIngredientIds": [
+        "汤圆",
+        "姜汁",
+        "芒果",
+        "椰浆",
+        "柚子",
+        "西米"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q29",
+      "displayTitle": "Q29 · 萝卜肠粉",
+      "shopId": "street-stall",
+      "recipeId": "Q29",
+      "halfSuccessHintId": "hint-Q29",
+      "successWisdomId": "wisdom-Q29",
+      "foodName": "萝卜肠粉",
+      "recipeIngredientIds": [
+        "萝卜",
+        "肠粉"
+      ],
+      "availableIngredientIds": [
+        "肠粉",
+        "咖喱酱",
+        "粗面",
+        "鱼蛋",
+        "牛腩",
+        "萝卜"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q30",
+      "displayTitle": "Q30 · 杨枝甘露",
+      "shopId": "dessert-station",
+      "recipeId": "Q30",
+      "halfSuccessHintId": "hint-Q30",
+      "successWisdomId": "wisdom-Q30",
+      "foodName": "杨枝甘露",
+      "recipeIngredientIds": [
+        "柚子",
+        "芒果"
+      ],
+      "availableIngredientIds": [
+        "汤圆",
+        "姜汁",
+        "芒果",
+        "椰浆",
+        "柚子",
+        "西米"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q31",
+      "displayTitle": "Q31 · 茶走",
+      "shopId": "ice-room",
+      "recipeId": "Q31",
+      "halfSuccessHintId": "hint-Q31",
+      "successWisdomId": "wisdom-Q31",
+      "foodName": "茶走",
+      "recipeIngredientIds": [
+        "浓茶",
+        "黄油"
+      ],
+      "availableIngredientIds": [
+        "咖啡豆",
+        "黑白淡奶",
+        "浓茶",
+        "柠檬片",
+        "菠萝包底",
+        "黄油"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q32",
+      "displayTitle": "Q32 · 魔鬼特饮",
+      "shopId": "ice-room",
+      "recipeId": "Q32",
+      "halfSuccessHintId": "hint-Q32",
+      "successWisdomId": "wisdom-Q32",
+      "foodName": "魔鬼特饮",
+      "recipeIngredientIds": [
+        "咖啡豆",
+        "浓茶"
+      ],
+      "availableIngredientIds": [
+        "咖啡豆",
+        "黑白淡奶",
+        "浓茶",
+        "柠檬片",
+        "菠萝包底",
+        "黄油"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q33",
+      "displayTitle": "Q33 · 柱候牛腩",
+      "shopId": "street-stall",
+      "recipeId": "Q33",
+      "halfSuccessHintId": "hint-Q33",
+      "successWisdomId": "wisdom-Q33",
+      "foodName": "柱候牛腩",
+      "recipeIngredientIds": [
+        "牛腩",
+        "萝卜"
+      ],
+      "availableIngredientIds": [
+        "肠粉",
+        "咖喱酱",
+        "粗面",
+        "鱼蛋",
+        "牛腩",
+        "萝卜"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q34",
+      "displayTitle": "Q34 · 金玉满堂",
+      "shopId": "dessert-station",
+      "recipeId": "Q34",
+      "halfSuccessHintId": "hint-Q34",
+      "successWisdomId": "wisdom-Q34",
+      "foodName": "金玉满堂",
+      "recipeIngredientIds": [
+        "芒果",
+        "汤圆"
+      ],
+      "availableIngredientIds": [
+        "汤圆",
+        "姜汁",
+        "芒果",
+        "椰浆",
+        "柚子",
+        "西米"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q35",
+      "displayTitle": "Q35 · 姜汁萝卜",
+      "shopId": "dessert-station",
+      "recipeId": "Q35",
+      "halfSuccessHintId": "hint-Q35",
+      "successWisdomId": "wisdom-Q35",
+      "foodName": "姜汁萝卜",
+      "recipeIngredientIds": [
+        "姜汁",
+        "萝卜"
+      ],
+      "availableIngredientIds": [
+        "汤圆",
+        "姜汁",
+        "芒果",
+        "椰浆",
+        "柚子",
+        "西米",
+        "萝卜"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a-with-cross-shop-playable-list"
+      }
+    },
+    {
+      "id": "Q36",
+      "displayTitle": "Q36 · 苦尽甘来",
+      "shopId": "ice-room",
+      "recipeId": "Q36",
+      "halfSuccessHintId": "hint-Q36",
+      "successWisdomId": "wisdom-Q36",
+      "foodName": "苦尽甘来",
+      "recipeIngredientIds": [
+        "浓茶",
+        "咖啡豆"
+      ],
+      "availableIngredientIds": [
+        "咖啡豆",
+        "黑白淡奶",
+        "浓茶",
+        "柠檬片",
+        "菠萝包底",
+        "黄油"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q37",
+      "displayTitle": "Q37 · 柠香萝卜",
+      "shopId": "street-stall",
+      "recipeId": "Q37",
+      "halfSuccessHintId": "hint-Q37",
+      "successWisdomId": "wisdom-Q37",
+      "foodName": "柠香萝卜",
+      "recipeIngredientIds": [
+        "萝卜",
+        "柠檬片"
+      ],
+      "availableIngredientIds": [
+        "肠粉",
+        "咖喱酱",
+        "粗面",
+        "鱼蛋",
+        "牛腩",
+        "萝卜",
+        "柠檬片"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a-with-cross-shop-playable-list"
+      }
+    },
+    {
+      "id": "Q38",
+      "displayTitle": "Q38 · 云朵椰奶汤圆",
+      "shopId": "dessert-station",
+      "recipeId": "Q38",
+      "halfSuccessHintId": "hint-Q38",
+      "successWisdomId": "wisdom-Q38",
+      "foodName": "云朵椰奶汤圆",
+      "recipeIngredientIds": [
+        "椰浆",
+        "汤圆"
+      ],
+      "availableIngredientIds": [
+        "汤圆",
+        "姜汁",
+        "芒果",
+        "椰浆",
+        "柚子",
+        "西米"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q39",
+      "displayTitle": "Q39 · 双份鱼蛋",
+      "shopId": "street-stall",
+      "recipeId": "Q39",
+      "halfSuccessHintId": "hint-Q39",
+      "successWisdomId": "wisdom-Q39",
+      "foodName": "双份鱼蛋",
+      "recipeIngredientIds": [
+        "鱼蛋",
+        "鱼蛋"
+      ],
+      "availableIngredientIds": [
+        "肠粉",
+        "咖喱酱",
+        "粗面",
+        "鱼蛋",
+        "牛腩",
+        "萝卜"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    },
+    {
+      "id": "Q40",
+      "displayTitle": "Q40 · 柚子芒捞",
+      "shopId": "dessert-station",
+      "recipeId": "Q40",
+      "halfSuccessHintId": "hint-Q40",
+      "successWisdomId": "wisdom-Q40",
+      "foodName": "柚子芒捞",
+      "recipeIngredientIds": [
+        "柚子",
+        "芒果"
+      ],
+      "availableIngredientIds": [
+        "汤圆",
+        "姜汁",
+        "芒果",
+        "椰浆",
+        "柚子",
+        "西米"
+      ],
+      "source": {
+        "issueMaster": "cat_fortune_issue_master_compact.csv",
+        "recipe": "cat_fortune_recipes_and_half_success_hints.csv",
+        "successWisdom": "cat_fortune_success_wisdom.csv",
+        "shopMapping": "derived-from-ingredient-a"
+      }
+    }
+  ],
+  "recipes": [
+    {
+      "issueId": "Q01",
+      "ingredientIds": [
+        "咖啡豆",
+        "黑白淡奶"
+      ],
+      "foodName": "热奶茶"
+    },
+    {
+      "issueId": "Q02",
+      "ingredientIds": [
+        "肠粉",
+        "咖喱酱"
+      ],
+      "foodName": "咖喱肠粉"
+    },
+    {
+      "issueId": "Q03",
+      "ingredientIds": [
+        "粗面",
+        "鱼蛋"
+      ],
+      "foodName": "鱼蛋粗面"
+    },
+    {
+      "issueId": "Q04",
+      "ingredientIds": [
+        "粗面",
+        "肠粉"
+      ],
+      "foodName": "双拼碳水"
+    },
+    {
+      "issueId": "Q05",
+      "ingredientIds": [
+        "柠檬片",
+        "浓茶"
+      ],
+      "foodName": "冻柠茶"
+    },
+    {
+      "issueId": "Q06",
+      "ingredientIds": [
+        "浓茶",
+        "菠萝包底"
+      ],
+      "foodName": "菠萝油套餐"
+    },
+    {
+      "issueId": "Q07",
+      "ingredientIds": [
+        "菠萝包底",
+        "黄油"
+      ],
+      "foodName": "冰火菠萝油"
+    },
+    {
+      "issueId": "Q08",
+      "ingredientIds": [
+        "浓茶",
+        "咖啡豆"
+      ],
+      "foodName": "鸳鸯奶茶"
+    },
+    {
+      "issueId": "Q09",
+      "ingredientIds": [
+        "汤圆",
+        "姜汁"
+      ],
+      "foodName": "姜汁汤圆"
+    },
+    {
+      "issueId": "Q10",
+      "ingredientIds": [
+        "鱼蛋",
+        "咖喱酱"
+      ],
+      "foodName": "咖喱鱼蛋"
+    },
+    {
+      "issueId": "Q11",
+      "ingredientIds": [
+        "芒果",
+        "椰浆"
+      ],
+      "foodName": "芒果椰汁西米露"
+    },
+    {
+      "issueId": "Q12",
+      "ingredientIds": [
+        "牛腩",
+        "萝卜"
+      ],
+      "foodName": "萝卜牛腩"
+    },
+    {
+      "issueId": "Q13",
+      "ingredientIds": [
+        "萝卜",
+        "牛腩"
+      ],
+      "foodName": "炖萝卜牛腩"
+    },
+    {
+      "issueId": "Q14",
+      "ingredientIds": [
+        "肠粉",
+        "萝卜"
+      ],
+      "foodName": "斋肠萝卜糕"
+    },
+    {
+      "issueId": "Q15",
+      "ingredientIds": [
+        "浓茶",
+        "柠檬片"
+      ],
+      "foodName": "咸柠七"
+    },
+    {
+      "issueId": "Q16",
+      "ingredientIds": [
+        "柚子",
+        "西米"
+      ],
+      "foodName": "柚子西米露"
+    },
+    {
+      "issueId": "Q17",
+      "ingredientIds": [
+        "椰浆",
+        "汤圆"
+      ],
+      "foodName": "椰汁汤圆"
+    },
+    {
+      "issueId": "Q18",
+      "ingredientIds": [
+        "浓茶",
+        "咖啡豆"
+      ],
+      "foodName": "苦鸳鸯"
+    },
+    {
+      "issueId": "Q19",
+      "ingredientIds": [
+        "汤圆",
+        "芒果"
+      ],
+      "foodName": "芒果汤圆"
+    },
+    {
+      "issueId": "Q20",
+      "ingredientIds": [
+        "姜汁",
+        "芒果"
+      ],
+      "foodName": "姜芒撞奶"
+    },
+    {
+      "issueId": "Q21",
+      "ingredientIds": [
+        "菠萝包底",
+        "黄油"
+      ],
+      "foodName": "黄金菠萝油"
+    },
+    {
+      "issueId": "Q22",
+      "ingredientIds": [
+        "西米",
+        "椰浆"
+      ],
+      "foodName": "椰汁西米露"
+    },
+    {
+      "issueId": "Q23",
+      "ingredientIds": [
+        "粗面",
+        "牛腩"
+      ],
+      "foodName": "牛腩捞面"
+    },
+    {
+      "issueId": "Q24",
+      "ingredientIds": [
+        "柠檬片",
+        "芒果"
+      ],
+      "foodName": "柠香芒果"
+    },
+    {
+      "issueId": "Q25",
+      "ingredientIds": [
+        "浓茶",
+        "黑白淡奶"
+      ],
+      "foodName": "丝袜奶茶"
+    },
+    {
+      "issueId": "Q26",
+      "ingredientIds": [
+        "粗面",
+        "鱼蛋"
+      ],
+      "foodName": "鱼蛋粉"
+    },
+    {
+      "issueId": "Q27",
+      "ingredientIds": [
+        "咖啡豆",
+        "柠檬片"
+      ],
+      "foodName": "柠啡"
+    },
+    {
+      "issueId": "Q28",
+      "ingredientIds": [
+        "姜汁",
+        "汤圆"
+      ],
+      "foodName": "姜汁汤圆"
+    },
+    {
+      "issueId": "Q29",
+      "ingredientIds": [
+        "萝卜",
+        "肠粉"
+      ],
+      "foodName": "萝卜肠粉"
+    },
+    {
+      "issueId": "Q30",
+      "ingredientIds": [
+        "柚子",
+        "芒果"
+      ],
+      "foodName": "杨枝甘露"
+    },
+    {
+      "issueId": "Q31",
+      "ingredientIds": [
+        "浓茶",
+        "黄油"
+      ],
+      "foodName": "茶走"
+    },
+    {
+      "issueId": "Q32",
+      "ingredientIds": [
+        "咖啡豆",
+        "浓茶"
+      ],
+      "foodName": "魔鬼特饮"
+    },
+    {
+      "issueId": "Q33",
+      "ingredientIds": [
+        "牛腩",
+        "萝卜"
+      ],
+      "foodName": "柱候牛腩"
+    },
+    {
+      "issueId": "Q34",
+      "ingredientIds": [
+        "芒果",
+        "汤圆"
+      ],
+      "foodName": "金玉满堂"
+    },
+    {
+      "issueId": "Q35",
+      "ingredientIds": [
+        "姜汁",
+        "萝卜"
+      ],
+      "foodName": "姜汁萝卜"
+    },
+    {
+      "issueId": "Q36",
+      "ingredientIds": [
+        "浓茶",
+        "咖啡豆"
+      ],
+      "foodName": "苦尽甘来"
+    },
+    {
+      "issueId": "Q37",
+      "ingredientIds": [
+        "萝卜",
+        "柠檬片"
+      ],
+      "foodName": "柠香萝卜"
+    },
+    {
+      "issueId": "Q38",
+      "ingredientIds": [
+        "椰浆",
+        "汤圆"
+      ],
+      "foodName": "云朵椰奶汤圆"
+    },
+    {
+      "issueId": "Q39",
+      "ingredientIds": [
+        "鱼蛋",
+        "鱼蛋"
+      ],
+      "foodName": "双份鱼蛋"
+    },
+    {
+      "issueId": "Q40",
+      "ingredientIds": [
+        "柚子",
+        "芒果"
+      ],
+      "foodName": "柚子芒捞"
+    }
+  ],
+  "halfSuccessHints": [
+    {
+      "id": "hint-Q01",
+      "issueId": "Q01",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "咖啡豆",
+          "label": "咖啡豆",
+          "text": "苦味倒是有了，可那层伪装温柔的白色泡沫呢？没有它，心脏跳得太孤单。"
+        },
+        {
+          "ingredientId": "黑白淡奶",
+          "label": "黑白淡奶",
+          "text": "奶白泡沫来了，但缺少能让心脏狂跳的苦味。温柔的假面需要苦底撑着。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q02",
+      "issueId": "Q02",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "肠粉",
+          "label": "肠粉",
+          "text": "洁白的粉皮已到位，但最浓稠最脏的酱汁还没淋上来。没有淹没，就不算堕落。"
+        },
+        {
+          "ingredientId": "咖喱酱",
+          "label": "咖喱酱",
+          "text": "浓稠脏酱汁有了，可那块洁白无瑕的本体呢？没有粉皮，酱汁无处施展。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q03",
+      "issueId": "Q03",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "粗面",
+          "label": "粗面",
+          "text": "基础碳水对了，但廉价的肉球还没滚进来。没有鱼蛋，你拿什么机械续命？"
+        },
+        {
+          "ingredientId": "鱼蛋",
+          "label": "鱼蛋",
+          "text": "肉球来了，可最基础的碳水还没下锅。没有粗面，能量链条断了。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q04",
+      "issueId": "Q04",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "粗面",
+          "label": "粗面",
+          "text": "一种重复碳水有了，可另一种同样无聊的肠粉呢？双倍乏味才够味。"
+        },
+        {
+          "ingredientId": "肠粉",
+          "label": "肠粉",
+          "text": "苍白肠粉到场，但缺少另一种平淡碳水。营养毫无波澜，还差一半。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q05",
+      "issueId": "Q05",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "柠檬片",
+          "label": "柠檬片",
+          "text": "清冷的酸味对了，可刮油的苦涩还没倒进来。委屈的配方缺一不可。"
+        },
+        {
+          "ingredientId": "浓茶",
+          "label": "浓茶",
+          "text": "苦涩液体有了，但酸味柠檬片呢？没有酸，清冷感全无。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q06",
+      "issueId": "Q06",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "浓茶",
+          "label": "浓茶",
+          "text": "最苦的液体已备，可甜美酥脆的外壳呢？面具缺一半，戴不牢。"
+        },
+        {
+          "ingredientId": "菠萝包底",
+          "label": "菠萝包底",
+          "text": "酥脆外壳有了，但最苦的液体还没端来。没有苦底，甜就变成虚伪。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q07",
+      "issueId": "Q07",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "菠萝包底",
+          "label": "菠萝包底",
+          "text": "酥脆底座正确，可那块厚重危险的油脂呢？没有黄油，安稳跳不出黏腻。"
+        },
+        {
+          "ingredientId": "黄油",
+          "label": "黄油",
+          "text": "油脂到位，但缺少酥脆底座。没有面包，油腻无处附着。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q08",
+      "issueId": "Q08",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "浓茶",
+          "label": "浓茶",
+          "text": "一种彻夜难眠的苦水对了，还差另一种更苦的粉末。让它们在你胃里打架。"
+        },
+        {
+          "ingredientId": "咖啡豆",
+          "label": "咖啡豆",
+          "text": "咖啡苦味有了，但浓茶的涩还没来。双倍失眠，缺一味都不行。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q09",
+      "issueId": "Q09",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "汤圆",
+          "label": "汤圆",
+          "text": "假装圆满的白色球体有了，但滚烫的辛辣还没来。没有姜汁，烫只烫一半。"
+        },
+        {
+          "ingredientId": "姜汁",
+          "label": "姜汁",
+          "text": "辛辣姜汁到位，可那几颗软糯白球呢？没有汤圆，辣得没目标。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q10",
+      "issueId": "Q10",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "鱼蛋",
+          "label": "鱼蛋",
+          "text": "弹牙鱼蛋已在，但辛辣黄色酱汁还没淋上。嫉妒需要完整包裹。"
+        },
+        {
+          "ingredientId": "咖喱酱",
+          "label": "咖喱酱",
+          "text": "浓稠咖喱来了，可圆润鱼蛋呢？没有球体，酱汁裹空气。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q11",
+      "issueId": "Q11",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "芒果",
+          "label": "芒果",
+          "text": "热带香气有了，但纯白醇厚的液体还没倒。阳光需要奶浴才温柔。"
+        },
+        {
+          "ingredientId": "椰浆",
+          "label": "椰浆",
+          "text": "白色椰浆到场，可金色芒果呢？没有果香，奶浴太寡淡。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q12",
+      "issueId": "Q12",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "牛腩",
+          "label": "牛腩",
+          "text": "难嚼肉块对了，但最廉价吸油的萝卜呢？没有它，油脂无处安放。"
+        },
+        {
+          "ingredientId": "萝卜",
+          "label": "萝卜",
+          "text": "萝卜到位，可厚重牛腩还没来。没有肉，萝卜只是清汤。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q13",
+      "issueId": "Q13",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "萝卜",
+          "label": "萝卜",
+          "text": "土里长的根茎对了，但浓郁高汤里的牛腩呢？归属需要互相熬煮。"
+        },
+        {
+          "ingredientId": "牛腩",
+          "label": "牛腩",
+          "text": "牛腩来了，可萝卜还没下锅。没有根茎，高汤缺了底味。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q14",
+      "issueId": "Q14",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "肠粉",
+          "label": "肠粉",
+          "text": "最单调的碳水有了，可苍白的根茎呢？空虚需要双倍苍白。"
+        },
+        {
+          "ingredientId": "萝卜",
+          "label": "萝卜",
+          "text": "苍白萝卜到场，但单调肠粉还没来。没有碳水，苍白不够厚。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q15",
+      "issueId": "Q15",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "浓茶",
+          "label": "浓茶",
+          "text": "清冷尖刻的液体对了，但酸涩的另一半还没加。真相从来不是单数。"
+        },
+        {
+          "ingredientId": "柠檬片",
+          "label": "柠檬片",
+          "text": "酸涩柠檬片有了，可苦涩浓茶呢？没有茶底，酸得没灵魂。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q16",
+      "issueId": "Q16",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "柚子",
+          "label": "柚子",
+          "text": "苦涩外皮剥开了，可里面那堆拼命聚在一起的透明珠子呢？孤独需要西米作伴。"
+        },
+        {
+          "ingredientId": "西米",
+          "label": "西米",
+          "text": "透明珠子有了，但苦涩柚子肉还没来。没有果粒，空有颗粒感。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q17",
+      "issueId": "Q17",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "椰浆",
+          "label": "椰浆",
+          "text": "一种醇厚白色对了，可另一种同样浓郁的汤圆呢？融合需要两方都到场。"
+        },
+        {
+          "ingredientId": "汤圆",
+          "label": "汤圆",
+          "text": "软糯汤圆到位，但白色椰浆还没倒。没有奶香，黏腻无解。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q18",
+      "issueId": "Q18",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "浓茶",
+          "label": "浓茶",
+          "text": "苦涩液体已在，可更苦涩的粉末呢？反胃就要双倍剂量。"
+        },
+        {
+          "ingredientId": "咖啡豆",
+          "label": "咖啡豆",
+          "text": "咖啡粉末有了，但浓茶的涩还没来。没有茶，苦得单一。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q19",
+      "issueId": "Q19",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "汤圆",
+          "label": "汤圆",
+          "text": "黏糊糊的拥抱有了，但熟透的金色回忆还没切块。甜到腐烂要成双。"
+        },
+        {
+          "ingredientId": "芒果",
+          "label": "芒果",
+          "text": "金色芒果到位，可软糯汤圆呢？没有黏糊，甜得没依托。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q20",
+      "issueId": "Q20",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "姜汁",
+          "label": "姜汁",
+          "text": "让你眼眶发热的火辣对了，可远去的金色香气呢？哭完需要另一半调味。"
+        },
+        {
+          "ingredientId": "芒果",
+          "label": "芒果",
+          "text": "金色香气有了，但火辣姜汁还没来。没有冲撞，眼泪流不出。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q21",
+      "issueId": "Q21",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "菠萝包底",
+          "label": "菠萝包底",
+          "text": "面包底座对了，可那块会腻的黄色油脂呢？没有黄油，不完美的搭配缺一半。"
+        },
+        {
+          "ingredientId": "黄油",
+          "label": "黄油",
+          "text": "油脂到位，但没了它就不行的面包呢？没有底座，油腻无处寄生。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q22",
+      "issueId": "Q22",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "西米",
+          "label": "西米",
+          "text": "碎裂的透明残片有了，可那片纯白海洋还没端来。重组需要跳进液体。"
+        },
+        {
+          "ingredientId": "椰浆",
+          "label": "椰浆",
+          "text": "纯白椰浆到场，但透明西米呢？没有碎片，海洋太安静。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q23",
+      "issueId": "Q23",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "粗面",
+          "label": "粗面",
+          "text": "承载的底座对了，但最沉重最难嚼的肉块呢？讨好需要负重来压。"
+        },
+        {
+          "ingredientId": "牛腩",
+          "label": "牛腩",
+          "text": "难嚼牛腩到位，可粗面还没下锅。没有面条，肉块无处落座。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q24",
+      "issueId": "Q24",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "柠檬片",
+          "label": "柠檬片",
+          "text": "外面极度的酸拿来了，可里面极度的甜还没剥开。壳与心要同时出现。"
+        },
+        {
+          "ingredientId": "芒果",
+          "label": "芒果",
+          "text": "里面极度的甜有了，但外面极度的酸呢？没有酸壳，甜会腻。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q25",
+      "issueId": "Q25",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "浓茶",
+          "label": "浓茶",
+          "text": "深夜的茶色有了，可清晨的白色淡奶呢？天亮需要黑白相撞。"
+        },
+        {
+          "ingredientId": "黑白淡奶",
+          "label": "黑白淡奶",
+          "text": "白色淡奶来了，但深夜的茶色还没倒。没有茶，奶只是昏睡。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q26",
+      "issueId": "Q26",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "粗面",
+          "label": "粗面",
+          "text": "毫无味道的碳水对了，可另一颗同样乏味的肉球呢？意义是你自己加戏。"
+        },
+        {
+          "ingredientId": "鱼蛋",
+          "label": "鱼蛋",
+          "text": "肉球到位，但平淡粗面还没来。没有碳水，肉球飘着没根。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q27",
+      "issueId": "Q27",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "咖啡豆",
+          "label": "咖啡豆",
+          "text": "极度的清醒（咖啡）对了，还差一点酸涩的视角（柠檬）。切断谎言需要两味。"
+        },
+        {
+          "ingredientId": "柠檬片",
+          "label": "柠檬片",
+          "text": "酸涩视角有了，但清醒的苦味还没来。没有咖啡，酸得迷路。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q28",
+      "issueId": "Q28",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "姜汁",
+          "label": "姜汁",
+          "text": "辣得满头大汗的姜水有了，可那几颗软弱白嫩的心呢？未来需要保护对象。"
+        },
+        {
+          "ingredientId": "汤圆",
+          "label": "汤圆",
+          "text": "软弱白嫩的心到位，但火辣姜水还没熬。没有辣，保护无力。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q29",
+      "issueId": "Q29",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "萝卜",
+          "label": "萝卜",
+          "text": "一种苍白底层食材对了，可另一种同样廉价的肠粉呢？挤就挤一对。"
+        },
+        {
+          "ingredientId": "肠粉",
+          "label": "肠粉",
+          "text": "苍白肠粉到场，但土里长的萝卜还没来。没有根茎，苍白太单调。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q30",
+      "issueId": "Q30",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "柚子",
+          "label": "柚子",
+          "text": "树上的阳光果酸拿来了，还差另一种热带香气。让味觉旅行要结伴。"
+        },
+        {
+          "ingredientId": "芒果",
+          "label": "芒果",
+          "text": "金色芒果到位，但苦涩柚子呢？没有酸，甜得没层次。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q31",
+      "issueId": "Q31",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "浓茶",
+          "label": "浓茶",
+          "text": "刮油的涩味对了，但肥腻的时间块还没放。透支需要双主角。"
+        },
+        {
+          "ingredientId": "黄油",
+          "label": "黄油",
+          "text": "肥腻黄油有了，可刮油的浓茶呢？没有茶，油腻无处消解。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q32",
+      "issueId": "Q32",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "咖啡豆",
+          "label": "咖啡豆",
+          "text": "一种透支的苦水对了，另一种更苦的茶叶呢？愚蠢交换要两败俱伤。"
+        },
+        {
+          "ingredientId": "浓茶",
+          "label": "浓茶",
+          "text": "苦涩茶叶到位，但咖啡粉末还没撒。没有咖啡，苦得不够猛。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q33",
+      "issueId": "Q33",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "牛腩",
+          "label": "牛腩",
+          "text": "厚重结实的脂肪对了，可难嚼的肉块呢？幻觉需要双倍分量。"
+        },
+        {
+          "ingredientId": "萝卜",
+          "label": "萝卜",
+          "text": "萝卜到位，但牛腩还没来。没有肉，萝卜吸不到油脂。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q34",
+      "issueId": "Q34",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "芒果",
+          "label": "芒果",
+          "text": "金色的美梦有了，但软糯的幻想底座呢？暴富需要金垫子。"
+        },
+        {
+          "ingredientId": "汤圆",
+          "label": "汤圆",
+          "text": "软糯幻想到位，可金色芒果还没切。没有金，梦不够亮。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q35",
+      "issueId": "Q35",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "姜汁",
+          "label": "姜汁",
+          "text": "土里长的辣味对了，可另一种土里长的苍白呢？转机埋在地下，得挖一双。"
+        },
+        {
+          "ingredientId": "萝卜",
+          "label": "萝卜",
+          "text": "苍白萝卜到位，但火辣姜汁还没来。没有辣，萝卜只是水。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q36",
+      "issueId": "Q36",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "浓茶",
+          "label": "浓茶",
+          "text": "苦味之一对了，还差另一种涩味。熬到回甘需要双苦联手。"
+        },
+        {
+          "ingredientId": "咖啡豆",
+          "label": "咖啡豆",
+          "text": "咖啡苦味有了，但浓茶的涩还没来。没有双苦，甘不会来。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q37",
+      "issueId": "Q37",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "萝卜",
+          "label": "萝卜",
+          "text": "老实的根茎对了，但清冷的酸味还没切。清理系统需要两样扫帚。"
+        },
+        {
+          "ingredientId": "柠檬片",
+          "label": "柠檬片",
+          "text": "清冷酸味有了，可老实萝卜呢？没有根茎，酸得没目标。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q38",
+      "issueId": "Q38",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "椰浆",
+          "label": "椰浆",
+          "text": "云朵一样柔软的奶脂对了，可温润的汤圆呢？软弱需要双倍拥抱。"
+        },
+        {
+          "ingredientId": "汤圆",
+          "label": "汤圆",
+          "text": "温润汤圆到位，但云朵椰浆还没倒。没有奶，黏腻缺润滑。"
+        }
+      ],
+      "sharedHint": null
+    },
+    {
+      "id": "hint-Q39",
+      "issueId": "Q39",
+      "type": "shared",
+      "matches": [
+        {
+          "ingredientId": "鱼蛋",
+          "label": "一个鱼蛋",
+          "text": "一颗没脑子的圆形肉球对了，可另一颗同样的呢？愚蠢要双份才够味。"
+        }
+      ],
+      "sharedHint": "一颗没脑子的圆形肉球对了，可另一颗同样的呢？愚蠢要双份才够味。"
+    },
+    {
+      "id": "hint-Q40",
+      "issueId": "Q40",
+      "type": "dual",
+      "matches": [
+        {
+          "ingredientId": "柚子",
+          "label": "柚子",
+          "text": "苦涩的皮剥开了，可金色的惊喜还没挖出来。出门的理由必须成对。"
+        },
+        {
+          "ingredientId": "芒果",
+          "label": "芒果",
+          "text": "金色惊喜有了，但苦涩柚子呢？没有酸，出门像梦游。"
+        }
+      ],
+      "sharedHint": null
+    }
+  ],
+  "successWisdom": [
+    {
+      "id": "wisdom-Q01",
+      "issueId": "Q01",
+      "foodName": "热奶茶",
+      "text": "别试图用透支明天来填补今天的洞。喝完这杯，先睡一觉。天塌下来，也有高个子和不怕死的小强顶着，你只管打呼噜就行。"
+    },
+    {
+      "id": "wisdom-Q02",
+      "issueId": "Q02",
+      "foodName": "咖喱肠粉",
+      "text": "怕弄坏画布所以不敢落笔？在城市里，没被酱汁弄脏过的肠粉是没有灵魂的。别把自己活成一张白纸，那会被猫抓破的。"
+    },
+    {
+      "id": "wisdom-Q03",
+      "issueId": "Q03",
+      "foodName": "鱼蛋粗面",
+      "text": "螺丝钉也有它的咬合力。如果觉得枯燥，明天试着自己加一份辣椒酱。生活嘛，要么忍受平庸，要么辣到流泪。"
+    },
+    {
+      "id": "wisdom-Q04",
+      "issueId": "Q04",
+      "foodName": "双拼碳水",
+      "text": "重复并不可怕，可怕的是你忘了自己可以决定酱汁的配比。既然都是无聊的碳水，那就让它们撞个满怀，撞出一个双倍的饱嗝。"
+    },
+    {
+      "id": "wisdom-Q05",
+      "issueId": "Q05",
+      "foodName": "冻柠茶",
+      "text": "柠檬本就是酸的，你没法把它煮甜。把酸的挑出去，顾好你自己。至于那个像柠檬一样的朋友，让他去别人的杯里发酸吧。"
+    },
+    {
+      "id": "wisdom-Q06",
+      "issueId": "Q06",
+      "foodName": "菠萝油套餐",
+      "text": "面具戴久了会粘在脸上。偶尔在猫面前，你可以把那层酥皮卸下来。毕竟在这个深夜，没人会因为你内心的苦涩而扣你工资。"
+    },
+    {
+      "id": "wisdom-Q07",
+      "issueId": "Q07",
+      "foodName": "冰火菠萝油",
+      "text": "既然想跳出安稳，就得忍受黄油化开时的黏腻与不安。猫跳下高台时，也得忍受肚皮着地。优雅是装给别人看的，爽是自己的。"
+    },
+    {
+      "id": "wisdom-Q08",
+      "issueId": "Q08",
+      "foodName": "鸳鸯奶茶",
+      "text": "强行提神的代价是彻底失眠。既然不知道选哪条路，那就把两条路搅合在一起，然后在这个疯狂的夜晚彻底放空。"
+    },
+    {
+      "id": "wisdom-Q09",
+      "issueId": "Q09",
+      "foodName": "姜汁汤圆",
+      "text": "嫉妒是因为你以为大家都在同一个碗里。其实你是姜，他是糖，没必要比。只要你是滚烫的，总会有人愿意为了你满头大汗。"
+    },
+    {
+      "id": "wisdom-Q10",
+      "issueId": "Q10",
+      "foodName": "咖喱鱼蛋",
+      "text": "橱窗里的猫粮确实香，但别因为盯着它而忘了手里这串鱼蛋。嫉妒会让你的瞳孔缩小，缩小到看不见身后的阳光。"
+    },
+    {
+      "id": "wisdom-Q11",
+      "issueId": "Q11",
+      "foodName": "芒果椰汁西米露",
+      "text": "有些食材生来就在阳光下。但在这锅甜汤里，大家最后的归宿都是胃。你是西米也没关系，至少你可以在白色的海洋里自由翻滚。"
+    },
+    {
+      "id": "wisdom-Q12",
+      "issueId": "Q12",
+      "foodName": "萝卜牛腩",
+      "text": "欲望是填不满的，就像牛腩永远嚼不烂。找个平衡点，别被油脂糊住心。猫从来不追求十个罐头，因为它的胃一次只能装下一个。"
+    },
+    {
+      "id": "wisdom-Q13",
+      "issueId": "Q13",
+      "foodName": "炖萝卜牛腩",
+      "text": "你觉得平凡如萝卜？但正是萝卜吸收了高汤的精华。你早已属于这个地方，只是你还没发现自己已经变得如此入味。"
+    },
+    {
+      "id": "wisdom-Q14",
+      "issueId": "Q14",
+      "foodName": "斋肠萝卜糕",
+      "text": "孤独并不可怕，可怕的是你试图用空心的东西去填补它。去吃点实在的，比如这些挤在一起的碳水，能让你暂时忘掉那个没人的家。"
+    },
+    {
+      "id": "wisdom-Q15",
+      "issueId": "Q15",
+      "foodName": "咸柠七",
+      "text": "哪怕是演戏，能演一辈子也就成了真。别总盯着那点苦涩不放。在这个虚构的城市里，只要不穿帮，你就是最真的那一杯。"
+    },
+    {
+      "id": "wisdom-Q16",
+      "issueId": "Q16",
+      "foodName": "柚子西米露",
+      "text": "很多聚会看着热闹，咬下去全是空的。孤独有时候是高级的自我保护。不想去的人群，就像还没剥开的柚子，随它去吧。"
+    },
+    {
+      "id": "wisdom-Q17",
+      "issueId": "Q17",
+      "foodName": "椰汁汤圆",
+      "text": "同频不是找出来的，是慢慢熬出来的。别急，火候还没到。只要心是软的，总会遇到那盆愿意包裹你的纯白液体。"
+    },
+    {
+      "id": "wisdom-Q18",
+      "issueId": "Q18",
+      "foodName": "苦鸳鸯",
+      "text": "既然不快乐，就别再互相折磨。这种苦到反胃的关系，除了让你失眠，什么都留不下。建议你直接把它推下桌子，听个响。"
+    },
+    {
+      "id": "wisdom-Q19",
+      "issueId": "Q19",
+      "foodName": "芒果汤圆",
+      "text": "过去确实甜，但那是回忆自带了滤镜。别让昨天的糖水粘住了你今天的爪子。如果你一直回头看，会撞到猫爬架的。"
+    },
+    {
+      "id": "wisdom-Q20",
+      "issueId": "Q20",
+      "foodName": "姜芒撞奶",
+      "text": "味道冲撞会让人流眼泪。哭完这碗，就把它倒掉，别总是去舔那个干涸的空碗。明天的猫罐头，说不定就是新的口味。"
+    },
+    {
+      "id": "wisdom-Q21",
+      "issueId": "Q21",
+      "foodName": "黄金菠萝油",
+      "text": "别嫌弃你的“油脂”。正是那些不完美的特质，才让你有了辨识度。如果菠萝包没有了黄油，那它只是个平淡无奇的面包团。"
+    },
+    {
+      "id": "wisdom-Q22",
+      "issueId": "Q22",
+      "foodName": "椰汁西米露",
+      "text": "碎裂也是一种重组。给自己一个机会，跳进新的可能里。就像那些西米，原本碎裂透明，进了椰浆后却变得晶莹剔透。"
+    },
+    {
+      "id": "wisdom-Q23",
+      "issueId": "Q23",
+      "foodName": "牛腩捞面",
+      "text": "既然难嚼，那就长点刺，让自己硬气点。别人才不敢轻易把你吞进肚子里，还要怪你塞了他的牙缝。"
+    },
+    {
+      "id": "wisdom-Q24",
+      "issueId": "Q24",
+      "foodName": "柠香芒果",
+      "text": "外部评价是酸的，内心渴望是甜的。别为了别人的评价苦了自己。哪怕全世界都觉得你是柠檬，你也要记得自己里面藏着芒果。"
+    },
+    {
+      "id": "wisdom-Q25",
+      "issueId": "Q25",
+      "foodName": "丝袜奶茶",
+      "text": "别在深夜做决定。深夜的茶色会让人变蠢。喝完去睡觉，太阳一出来，虚无感就会像我掉的猫毛一样，被风吹走。"
+    },
+    {
+      "id": "wisdom-Q26",
+      "issueId": "Q26",
+      "foodName": "鱼蛋粉",
+      "text": "生活本来就是没味道的。你的选择和经历，才是给它上色的那勺辣椒酱。只要你不加戏，这碗面其实安稳得很。"
+    },
+    {
+      "id": "wisdom-Q27",
+      "issueId": "Q27",
+      "foodName": "柠啡",
+      "text": "摄入了太多别人的人生切片。放下那个发光的板子，去感受食物的温度。别人吃海参还是啃树皮，真的不关你那五点五秒的注意力。"
+    },
+    {
+      "id": "wisdom-Q28",
+      "issueId": "Q28",
+      "foodName": "姜汁汤圆",
+      "text": "未来还没发生，怕什么？先用姜汁暖暖胃，哪怕手抖，也要把这碗圆满吃下去。胃饱了，胆子自然就大了一些。"
+    },
+    {
+      "id": "wisdom-Q29",
+      "issueId": "Q29",
+      "foodName": "萝卜肠粉",
+      "text": "空间虽窄，但味道可以很宽。在狭小的房间里，也要给自己点个香薰。如果你是一只猫，你会发现只要有纸箱，哪里都是宫殿。"
+    },
+    {
+      "id": "wisdom-Q30",
+      "issueId": "Q30",
+      "foodName": "杨枝甘露",
+      "text": "既然出不去，就让味觉先去旅行。你看，这里有阳光，有热带，有微酸。等雨停了，我们一起去公园里躺平。"
+    },
+    {
+      "id": "wisdom-Q31",
+      "issueId": "Q31",
+      "foodName": "茶走",
+      "text": "时间不是省出来的，是抢出来的。哪怕只有五分钟，也要彻底放空。你要是学我每天睡十六个小时，你就会发现根本没有烦恼。"
+    },
+    {
+      "id": "wisdom-Q32",
+      "issueId": "Q32",
+      "foodName": "魔鬼特饮",
+      "text": "熬夜换来的自由是带毒的。去睡觉，梦里的自由是不限量的。你要是实在想透支，我建议你先去透支一下邻居家的猫粮。"
+    },
+    {
+      "id": "wisdom-Q33",
+      "issueId": "Q33",
+      "foodName": "柱候牛腩",
+      "text": "钱是高汤，欲望是牛腩。你需要的不是无尽的脂肪，而是消化的能力。钱攒多了不花，就像猫抓了老鼠只玩不吃，很浪费的。"
+    },
+    {
+      "id": "wisdom-Q34",
+      "issueId": "Q34",
+      "foodName": "金玉满堂",
+      "text": "幻想中奖的快感是真的，但买点心的钱也是真的。先填饱肚子再去梦。如果你梦到了金山，记得带我回去，我要买金色的罐头。"
+    },
+    {
+      "id": "wisdom-Q35",
+      "issueId": "Q35",
+      "foodName": "姜汁萝卜",
+      "text": "跌到底了，剩下的路都是向上的。就像萝卜，埋得够深，才够入味。别急着冒头，在地下多吸点水分，以后才够脆。"
+    },
+    {
+      "id": "wisdom-Q36",
+      "issueId": "Q36",
+      "foodName": "苦尽甘来",
+      "text": "苦到极致就是回甘。如果现在很难熬，说明你正在经历最重要的质变。这种苦，是通往猫薄荷森林的必经之路。"
+    },
+    {
+      "id": "wisdom-Q37",
+      "issueId": "Q37",
+      "foodName": "柠香萝卜",
+      "text": "恐惧源于对未知的掌控欲。从今天开始，多喝水，多走路，多摸猫。把那些复杂的思考丢进垃圾桶，那里才是它的归宿。"
+    },
+    {
+      "id": "wisdom-Q38",
+      "issueId": "Q38",
+      "foodName": "云朵椰奶汤圆",
+      "text": "你已经撑了很久了，现在可以软弱一会儿。陷进沙发里，什么都别想。你不是拯救世界的超人，你只是一只偶尔需要抱抱的两脚兽。"
+    },
+    {
+      "id": "wisdom-Q39",
+      "issueId": "Q39",
+      "foodName": "双份鱼蛋",
+      "text": "蠢点挺好的。不聪明的人才能在这个疯狂的城市里活得长久。你看这两颗鱼蛋，它们除了弹跳一无所知，所以它们很快乐。"
+    },
+    {
+      "id": "wisdom-Q40",
+      "issueId": "Q40",
+      "foodName": "柚子芒捞",
+      "text": "哪怕只是为了买个芒果，出门吹吹风也是好的。你看，路边的流浪猫都在等你。虽然它不一定理你，但总比对着屏幕叹气强。"
+    }
+  ],
+  "nonsenseSlips": [
+    {
+      "id": "slip_01",
+      "text": "今日运势：大凶。建议不要试图去抓红外线光点，那是虚无的。"
+    },
+    {
+      "id": "slip_02",
+      "text": "不要因为内耗而熬夜。实在睡不着，建议你把桌子上的玻璃杯推到地上去，听个响。"
+    },
+    {
+      "id": "slip_03",
+      "text": "你以为你在思考人生，其实你只是需要一个纸箱子。"
+    },
+    {
+      "id": "slip_04",
+      "text": "根据猫体力学，你现在的姿势是错误的。请立刻躺平，缩成一团，然后打一个哈欠。什么？你不是猫？那关我什么事。"
+    },
+    {
+      "id": "slip_05",
+      "text": "成功秘诀：每天舔自己的毛100次。如果你没毛，就去买一顶假发。舔完你会觉得自己很成功，虽然别人觉得你疯了。"
+    },
+    {
+      "id": "slip_06",
+      "text": "研究发现，99%的猫咪认为自己的铲屎官是智障。你是那1%吗？不是，因为猫咪不会做研究。"
+    },
+    {
+      "id": "slip_07",
+      "text": "如果你觉得孤独，试着把手机从高处推下去。它会‘啪’一声，然后你就有了新手机要买——再也不孤独了。"
+    },
+    {
+      "id": "slip_08",
+      "text": "人生的意义是什么？是追自己的尾巴。永远追不到，但很快乐。所以别问了，去追吧。"
+    },
+    {
+      "id": "slip_09",
+      "text": "今天的幸运物是：你刚刚扔掉的纸团。快去捡回来，它现在是你的导师。它会教你‘如何被揉成一团依然保持优雅’。"
+    },
+    {
+      "id": "slip_10",
+      "text": "如何解决拖延症？明天告诉你。哦不对，后天？算了，等我想起来再说。反正你也不急，对吧？"
+    },
+    {
+      "id": "slip_11",
+      "text": "不要相信任何告诉你‘猫有九条命’的人。因为我只用了三条就验证出：从柜子上摔下来还是会痛。"
+    },
+    {
+      "id": "slip_12",
+      "text": "你的问题太深奥了，我建议你先把家里所有纸箱子叠成一个塔，然后站在上面思考。摔下来那一刻你就顿悟了——‘原来我不该站着’。"
+    },
+    {
+      "id": "slip_13",
+      "text": "人类总是想太多。猫生哲学：有罐头就行，没有就抢。你的问题同理：有答案就行，没有就编一个。"
+    },
+    {
+      "id": "slip_14",
+      "text": "你刚刚浪费了5秒钟读这条签。而猫咪用这5秒钟打翻了一个水杯。看，谁更有生产效率？"
+    },
+    {
+      "id": "slip_15",
+      "text": "晚上睡不着的时候，不要数羊。数你曾经打翻过的水杯数量——那才是真正的成就感。"
+    }
+  ]
+}
