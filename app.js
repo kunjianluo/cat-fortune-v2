@@ -5,6 +5,7 @@ const state = {
   currentIssueId: null,
   currentSeedIssueId: null,
   selectedSlots: [null, null],
+  activeResultType: null,
 };
 
 const introLines = [
@@ -32,11 +33,12 @@ const els = {
   submitBtn: document.getElementById("submit-btn"),
   feedback: document.getElementById("feedback"),
   overlay: document.getElementById("overlay"),
+  resultCard: document.getElementById("result-card"),
+  resultEyebrow: document.getElementById("result-eyebrow"),
   foodResult: document.getElementById("food-result"),
   foodName: document.getElementById("food-name"),
   wisdomText: document.getElementById("wisdom-text"),
-  retryBtn: document.getElementById("retry-btn"),
-  restartBtn: document.getElementById("restart-btn"),
+  resultActionBtn: document.getElementById("result-action-btn"),
 };
 
 async function loadGameData() {
@@ -335,10 +337,12 @@ function submitSelection() {
   if (recipeMatches(selectedIngredientIds, recipe)) {
     const wisdom = getWisdomById(issue.success_wisdom_id);
     showResult({
-      title: `成功合出：${issue.food_name}`,
+      type: "success",
+      eyebrow: "猫大师端上一道夜宵",
+      title: issue.food_name,
       body: wisdom ? wisdom.text : "猫大师点点头，但这份智慧还没写好。",
       icon: "🍜",
-      mode: "success",
+      actionLabel: "把智慧带走",
     });
     return;
   }
@@ -347,39 +351,58 @@ function submitSelection() {
   if (matchedCount === 1) {
     const matchedIngredientId = selectedIngredientIds.find((ingredientId) => recipe.includes(ingredientId));
     showResult({
+      type: "half_success",
+      eyebrow: "猫大师眯起眼",
       title: "差一点就对了",
       body: getHalfSuccessText(issue, matchedIngredientId),
       icon: "🍵",
-      mode: "retry",
+      actionLabel: "我知道了",
     });
     return;
   }
 
   showResult({
+    type: "failure_slip",
+    eyebrow: "猫咪废话签",
     title: "猫咪废话签",
     body: pickNonsenseSlip(),
     icon: "📜",
-    mode: "retry",
+    actionLabel: "撕掉",
   });
 }
 
 function showResult(result) {
+  state.activeResultType = result.type;
   state.screen = "result";
+  els.overlay.className = `result-overlay ${result.type}`;
+  els.resultCard.className = `result-card ${result.type}`;
+  els.resultEyebrow.textContent = result.eyebrow;
   els.overlay.style.display = "flex";
   els.foodResult.textContent = result.icon;
   els.foodName.textContent = result.title;
   els.wisdomText.textContent = result.body;
-  els.retryBtn.style.display = result.mode === "retry" ? "inline-block" : "none";
+  els.resultActionBtn.textContent = result.actionLabel;
 }
 
-function retryCurrentIssue() {
+function closeRetryResult() {
   els.overlay.style.display = "none";
+  state.activeResultType = null;
   state.screen = "issue_play";
   resetSelection("已清空托盘，可以重新选择两味食材。");
 }
 
-function restartGame() {
+function closeSuccessResult() {
+  state.activeResultType = null;
   showSeedSelection();
+}
+
+function handleResultAction() {
+  if (state.activeResultType === "success") {
+    closeSuccessResult();
+    return;
+  }
+
+  closeRetryResult();
 }
 
 async function init() {
@@ -396,8 +419,7 @@ async function init() {
       slot.addEventListener("click", () => clearSacrificeSlot(index));
     });
     els.submitBtn.addEventListener("click", submitSelection);
-    els.retryBtn.addEventListener("click", retryCurrentIssue);
-    els.restartBtn.addEventListener("click", restartGame);
+    els.resultActionBtn.addEventListener("click", handleResultAction);
   } catch (error) {
     console.error(error);
     els.enterDoorBtn.disabled = true;

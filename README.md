@@ -62,6 +62,7 @@ Implemented now:
 - Start from five V1 seed 心结, without showing internal Q ids to the player
 - Resolve the selected seed to its full issue by `issue_id`
 - Use two lightweight sacrifice slots: ingredient clicks fill empty slots, filled slots can be clicked to remove, and judging happens only after clicking `选好了`
+- Show lightweight PRD-aligned result overlays: success food wisdom card, half-success hint modal, and nonsense-slip failure modal
 - Show the available riddle, mapped shop, playable ingredients, success wisdom, half-success hints, failure slip, retry, and another-issue loop
 
 Intentionally left as future V2 hooks:
@@ -70,5 +71,5 @@ Intentionally left as future V2 hooks:
 - Card-selection animation
 - Complete three-shop street scene
 - Backpack opening, ingredient flying, smoke transition, and cat master silhouette judgement animations
-- Collection book UI
+- Full food card animation, rotating gold rays, collection book persistence, and card collection UI
 - Mud-paw and cat-hair punishment interactions
