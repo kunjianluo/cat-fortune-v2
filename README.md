@@ -9,4 +9,7 @@ These scripts require Node.js and use only built-in Node modules.
 ```sh
 node scripts/validate-content.js
 node scripts/build-content-report.js
+node scripts/check-prd-markdown.js
 ```
+
+`check-prd-markdown.js` checks the converted Markdown PRD source for appendix and Q01-Q40 coverage.
