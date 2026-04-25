@@ -33,5 +33,6 @@
       "bgm_key": "neon_stall",
       "npc_id": "cook-cow-cat"
     }
-  ]
+  ],
+  "_comment": "Shop display names and hover descriptions are directly sourced from the Markdown PRD 三个商店 section. Implementation ids remain stable English-like ids."
 }

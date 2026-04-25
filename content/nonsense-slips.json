@@ -1,5 +1,5 @@
 {
-  "_comment": "Expected fields: id, text, weight, is_default_fallback.",
+  "_comment": "Nonsense-slip text entries are directly sourced from Markdown PRD Appendix Two, plus a default fallback line from the failure fallback rule.",
   "nonsense_slips": [
     {
       "id": "nonsense-01",

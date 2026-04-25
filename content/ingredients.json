@@ -1,5 +1,5 @@
 {
-  "_comment": "Expected fields: id, name, shop_id, short_desc, sprite_key, order, is_active.",
+  "_comment": "Ingredient names and short_desc values are directly sourced from Markdown PRD Appendix Four. ids and sprite_key values are implementation-friendly slugs.",
   "ingredients": [
     {
       "id": "coffee-beans",

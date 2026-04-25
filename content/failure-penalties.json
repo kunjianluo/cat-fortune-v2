@@ -1,5 +1,5 @@
 {
-  "_comment": "V2 implementation scope only actively supports nonsense-slip. mud-paw and cat-hair are retained as future hooks from the PRD.",
+  "_comment": "Failure penalty weights and behavior hooks are sourced from the Markdown PRD. V2 implementation scope only actively supports nonsense-slip; mud-paw and cat-hair remain future hooks.",
   "failure_penalties": [
     {
       "id": "nonsense-slip",

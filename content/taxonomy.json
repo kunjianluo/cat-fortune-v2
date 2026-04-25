@@ -292,5 +292,6 @@
         }
       ]
     }
-  ]
+  ],
+  "_comment": "Taxonomy is a conservative inferred grouping from the Markdown PRD themes. The Markdown explicitly shows examples such as 职场与学业, 绩效焦虑, 价值迷失, and Q01. Full category mapping still needs human review."
 }

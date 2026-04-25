@@ -1,5 +1,5 @@
 {
-  "_comment": "Expected fields: id, issue_id, food_name, text, tone.",
+  "_comment": "Success wisdom entries are directly sourced from Markdown PRD Appendix Three.",
   "success_wisdom": [
     {
       "id": "wisdom-Q01",

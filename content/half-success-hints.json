@@ -1,5 +1,5 @@
 {
-  "_comment": "Expected fields: id, issue_id, type, ingredient_a_id, ingredient_b_id, hint_a, hint_b, shared_hint.",
+  "_comment": "Half-success hints are directly sourced from Markdown PRD Appendix One. Q39 uses shared because the PRD states both ingredients are the same.",
   "half_success_hints": [
     {
       "id": "hint-Q01",

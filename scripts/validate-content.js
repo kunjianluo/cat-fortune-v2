@@ -18,10 +18,10 @@ const expectedFiles = [
 ];
 
 const data = {};
-const issues = [];
+const validationIssues = [];
 
 function addIssue(message) {
-  issues.push(message);
+  validationIssues.push(message);
 }
 
 function isPlainObject(value) {
@@ -76,6 +76,14 @@ function requireNumberFields(fileName, obj, fields, context) {
   }
 }
 
+function requireBooleanFields(fileName, obj, fields, context) {
+  for (const field of fields) {
+    if (field in obj && typeof obj[field] !== "boolean") {
+      addIssue(`${fileName} ${context} field "${field}" must be a boolean; found ${typeName(obj[field])}.`);
+    }
+  }
+}
+
 function requireUniqueIds(fileName, items, label) {
   const seen = new Set();
   for (const [index, item] of items.entries()) {
@@ -92,6 +100,7 @@ function requireUniqueIds(fileName, items, label) {
     }
     seen.add(item.id);
   }
+  return seen;
 }
 
 function loadJsonFiles() {
@@ -135,19 +144,52 @@ function validateMeta() {
 
 function validateTaxonomy() {
   const categories = requireArray("taxonomy.json", "categories");
+  const taxonomyCategoryPairs = new Set();
+  const assignedIssueIds = [];
+
   for (const [index, category] of categories.entries()) {
     const context = `categories[${index}]`;
     if (!isPlainObject(category)) {
       addIssue(`taxonomy.json ${context} must be an object; found ${typeName(category)}.`);
       continue;
     }
+
     requireFields("taxonomy.json", category, ["id", "name", "order", "children"], context);
     requireStringFields("taxonomy.json", category, ["id", "name"], context);
     requireNumberFields("taxonomy.json", category, ["order"], context);
-    if ("children" in category && !Array.isArray(category.children)) {
+
+    if (!Array.isArray(category.children)) {
       addIssue(`taxonomy.json ${context} field "children" must be an array.`);
+      continue;
+    }
+
+    for (const [childIndex, child] of category.children.entries()) {
+      const childContext = `${context}.children[${childIndex}]`;
+      if (!isPlainObject(child)) {
+        addIssue(`taxonomy.json ${childContext} must be an object; found ${typeName(child)}.`);
+        continue;
+      }
+
+      requireFields("taxonomy.json", child, ["id", "name", "order", "issues"], childContext);
+      requireStringFields("taxonomy.json", child, ["id", "name"], childContext);
+      requireNumberFields("taxonomy.json", child, ["order"], childContext);
+      if (!Array.isArray(child.issues)) {
+        addIssue(`taxonomy.json ${childContext} field "issues" must be an array.`);
+        continue;
+      }
+
+      taxonomyCategoryPairs.add(`${category.id}/${child.id}`);
+      for (const issueId of child.issues) {
+        if (typeof issueId !== "string") {
+          addIssue(`taxonomy.json ${childContext} contains a non-string issue id.`);
+          continue;
+        }
+        assignedIssueIds.push(issueId);
+      }
     }
   }
+
+  return { taxonomyCategoryPairs, assignedIssueIds };
 }
 
 function validateShops() {
@@ -162,27 +204,168 @@ function validateShops() {
     requireStringFields("shops.json", shop, ["id", "name", "short_name"], context);
     requireNumberFields("shops.json", shop, ["order"], context);
   }
-  requireUniqueIds("shops.json", shops, "shops");
+  return requireUniqueIds("shops.json", shops, "shops");
 }
 
 function validateSimpleArrays() {
-  requireArray("ingredients.json", "ingredients");
-  requireArray("issues.json", "issues");
-  requireArray("half-success-hints.json", "half_success_hints");
-  requireArray("success-wisdom.json", "success_wisdom");
+  const ingredients = requireArray("ingredients.json", "ingredients");
+  const issues = requireArray("issues.json", "issues");
+  const halfSuccessHints = requireArray("half-success-hints.json", "half_success_hints");
+  const successWisdom = requireArray("success-wisdom.json", "success_wisdom");
   requireArray("nonsense-slips.json", "nonsense_slips");
-  requireArray("failure-penalties.json", "failure_penalties");
+  const failurePenalties = requireArray("failure-penalties.json", "failure_penalties");
   requireObject("ui-copy.json");
 
-  const ingredients = Array.isArray(data["ingredients.json"] && data["ingredients.json"].ingredients)
-    ? data["ingredients.json"].ingredients
-    : [];
-  const issuesList = Array.isArray(data["issues.json"] && data["issues.json"].issues)
-    ? data["issues.json"].issues
-    : [];
+  const ingredientIds = requireUniqueIds("ingredients.json", ingredients, "ingredients");
+  const issueIds = requireUniqueIds("issues.json", issues, "issues");
+  const halfSuccessHintIds = requireUniqueIds("half-success-hints.json", halfSuccessHints, "half_success_hints");
+  const successWisdomIds = requireUniqueIds("success-wisdom.json", successWisdom, "success_wisdom");
+  const failurePenaltyIds = requireUniqueIds("failure-penalties.json", failurePenalties, "failure_penalties");
 
-  if (ingredients.length) requireUniqueIds("ingredients.json", ingredients, "ingredients");
-  if (issuesList.length) requireUniqueIds("issues.json", issuesList, "issues");
+  for (const [index, issue] of issues.entries()) {
+    const context = `issues[${index}]`;
+    if (!isPlainObject(issue)) continue;
+    requireFields("issues.json", issue, [
+      "id",
+      "title",
+      "title_display",
+      "category_lv1_id",
+      "category_lv2_id",
+      "shop_id",
+      "recipe",
+      "food_name",
+      "riddle_text",
+      "success_wisdom_id",
+      "half_success_hint_id",
+      "special_case",
+      "is_live",
+      "order",
+      "source_notes",
+      "needs_review",
+    ], context);
+    requireStringFields("issues.json", issue, [
+      "id",
+      "title",
+      "title_display",
+      "category_lv1_id",
+      "category_lv2_id",
+      "shop_id",
+      "food_name",
+      "riddle_text",
+      "success_wisdom_id",
+      "half_success_hint_id",
+    ], context);
+    requireNumberFields("issues.json", issue, ["order"], context);
+    requireBooleanFields("issues.json", issue, ["is_live", "needs_review"], context);
+    if (!Array.isArray(issue.recipe) || issue.recipe.length !== 2 || issue.recipe.some((id) => typeof id !== "string")) {
+      addIssue(`issues.json ${context} field "recipe" must be an array of two ingredient ids.`);
+    }
+    if (!isPlainObject(issue.source_notes)) {
+      addIssue(`issues.json ${context} field "source_notes" must be an object.`);
+    }
+  }
+
+  return {
+    ingredients,
+    issues,
+    halfSuccessHints,
+    successWisdom,
+    failurePenalties,
+    ingredientIds,
+    issueIds,
+    halfSuccessHintIds,
+    successWisdomIds,
+    failurePenaltyIds,
+  };
+}
+
+function validateCrossFileReferences(base, taxonomyInfo, shopIds) {
+  const {
+    issues,
+    halfSuccessHints,
+    successWisdom,
+    failurePenalties,
+    ingredientIds,
+    issueIds,
+    halfSuccessHintIds,
+    successWisdomIds,
+  } = base;
+  const { taxonomyCategoryPairs, assignedIssueIds } = taxonomyInfo;
+
+  const taxonomyAssignmentCounts = new Map();
+  for (const issueId of assignedIssueIds) {
+    taxonomyAssignmentCounts.set(issueId, (taxonomyAssignmentCounts.get(issueId) || 0) + 1);
+    if (!issueIds.has(issueId)) {
+      addIssue(`taxonomy.json references unknown issue id "${issueId}".`);
+    }
+  }
+
+  for (const issue of issues) {
+    if (!isPlainObject(issue)) continue;
+
+    const categoryPair = `${issue.category_lv1_id}/${issue.category_lv2_id}`;
+    if (!taxonomyCategoryPairs.has(categoryPair)) {
+      addIssue(`issues.json ${issue.id} references missing taxonomy category pair "${categoryPair}".`);
+    }
+
+    const assignmentCount = taxonomyAssignmentCounts.get(issue.id) || 0;
+    if (assignmentCount !== 1) {
+      addIssue(`issues.json ${issue.id} must appear exactly once in taxonomy children issue lists; found ${assignmentCount}.`);
+    }
+
+    if (!shopIds.has(issue.shop_id)) {
+      addIssue(`issues.json ${issue.id} references missing shop_id "${issue.shop_id}".`);
+    }
+
+    if (Array.isArray(issue.recipe)) {
+      for (const ingredientId of issue.recipe) {
+        if (!ingredientIds.has(ingredientId)) {
+          addIssue(`issues.json ${issue.id} recipe references missing ingredient id "${ingredientId}".`);
+        }
+      }
+    }
+
+    if (!successWisdomIds.has(issue.success_wisdom_id)) {
+      addIssue(`issues.json ${issue.id} references missing success_wisdom_id "${issue.success_wisdom_id}".`);
+    }
+
+    if (!halfSuccessHintIds.has(issue.half_success_hint_id)) {
+      addIssue(`issues.json ${issue.id} references missing half_success_hint_id "${issue.half_success_hint_id}".`);
+    }
+  }
+
+  const issuesById = new Map(issues.filter(isPlainObject).map((issue) => [issue.id, issue]));
+
+  for (const hint of halfSuccessHints) {
+    if (!isPlainObject(hint)) continue;
+    if (!issueIds.has(hint.issue_id)) {
+      addIssue(`half-success-hints.json ${hint.id || "(missing id)"} references missing issue_id "${hint.issue_id}".`);
+      continue;
+    }
+
+    const issue = issuesById.get(hint.issue_id);
+    const repeatedIngredient = Array.isArray(issue.recipe) && issue.recipe.length === 2 && issue.recipe[0] === issue.recipe[1];
+    if (repeatedIngredient && hint.type !== "shared") {
+      addIssue(`half-success-hints.json ${hint.id} must use type "shared" because ${hint.issue_id} repeats the same ingredient.`);
+    }
+    if (!repeatedIngredient && hint.type !== "dual") {
+      addIssue(`half-success-hints.json ${hint.id} must use type "dual" because ${hint.issue_id} uses two different ingredients.`);
+    }
+  }
+
+  for (const entry of successWisdom) {
+    if (!isPlainObject(entry)) continue;
+    if (!issueIds.has(entry.issue_id)) {
+      addIssue(`success-wisdom.json ${entry.id || "(missing id)"} references missing issue_id "${entry.issue_id}".`);
+    }
+  }
+
+  const totalPenaltyWeight = failurePenalties.reduce((sum, penalty) => {
+    return sum + (isPlainObject(penalty) && typeof penalty.weight === "number" ? penalty.weight : 0);
+  }, 0);
+  if (totalPenaltyWeight !== 100) {
+    addIssue(`failure-penalties.json weights must sum to 100; found ${totalPenaltyWeight}.`);
+  }
 }
 
 function printReport() {
@@ -202,9 +385,9 @@ function printReport() {
   }
 
   console.log("");
-  if (issues.length) {
+  if (validationIssues.length) {
     console.log("Validation failed:");
-    for (const issue of issues) {
+    for (const issue of validationIssues) {
       console.log(`- ${issue}`);
     }
     process.exitCode = 1;
@@ -216,8 +399,8 @@ function printReport() {
 
 loadJsonFiles();
 validateMeta();
-validateTaxonomy();
-validateShops();
-validateSimpleArrays();
+const taxonomyInfo = validateTaxonomy();
+const shopIds = validateShops();
+const base = validateSimpleArrays();
+validateCrossFileReferences(base, taxonomyInfo, shopIds);
 printReport();
-
