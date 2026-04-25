@@ -1,11 +1,24 @@
 const state = {
   data: null,
+  screen: "opening",
+  introLineIndex: 0,
   currentIssueId: null,
   currentSeedIssueId: null,
   selectedIngredientIds: [],
 };
 
+const introLines = [
+  "（哈欠）...又是这个点，又是这种味道。",
+  "说吧，今晚是什么东西让你这只两脚兽消化不良？",
+];
+
 const els = {
+  openingScreen: document.getElementById("opening-screen"),
+  enterDoorBtn: document.getElementById("enter-door-btn"),
+  openingStatus: document.getElementById("opening-status"),
+  catIntroScreen: document.getElementById("cat-intro-screen"),
+  introDialogue: document.getElementById("intro-dialogue"),
+  introContinueBtn: document.getElementById("intro-continue-btn"),
   startScreen: document.getElementById("start-screen"),
   issueButtons: document.getElementById("issue-buttons"),
   catMaster: document.getElementById("cat-master"),
@@ -86,6 +99,14 @@ function countMatchedIngredients(selection, recipe) {
   return total;
 }
 
+function setScreen(screen) {
+  state.screen = screen;
+  els.openingScreen.hidden = screen !== "opening";
+  els.catIntroScreen.hidden = screen !== "cat_intro";
+  els.startScreen.style.display = screen === "seed_selection" ? "flex" : "none";
+  els.overlay.style.display = screen === "result" ? "flex" : "none";
+}
+
 function updateSelectedTray() {
   if (!state.selectedIngredientIds.length) {
     els.selectedDisplay.textContent = "还没有选食材";
@@ -124,6 +145,36 @@ function renderIssueButtons() {
     button.addEventListener("click", () => startGame(seedIssue.issue_id));
     els.issueButtons.appendChild(button);
   });
+}
+
+function startIntro() {
+  state.introLineIndex = 0;
+  els.introDialogue.textContent = introLines[state.introLineIndex];
+  els.introContinueBtn.textContent = "继续";
+  setScreen("cat_intro");
+}
+
+function continueIntro() {
+  if (state.introLineIndex === 0) {
+    state.introLineIndex = 1;
+    els.introDialogue.textContent = introLines[state.introLineIndex];
+    els.introContinueBtn.textContent = "选心结";
+    return;
+  }
+
+  showSeedSelection();
+}
+
+function showSeedSelection() {
+  state.currentIssueId = null;
+  state.currentSeedIssueId = null;
+  state.selectedIngredientIds = [];
+  els.riddleBox.textContent = "选一个你此刻的心结，猫大师才肯开口。";
+  els.feedback.textContent = "";
+  els.shopTabs.innerHTML = "";
+  els.ingredients.innerHTML = "";
+  updateSelectedTray();
+  setScreen("seed_selection");
 }
 
 function getCurrentPlayContext() {
@@ -209,7 +260,7 @@ function startGame(issueId) {
   state.currentSeedIssueId = seedIssue.issue_id;
   state.selectedIngredientIds = [];
 
-  els.startScreen.style.display = "none";
+  setScreen("issue_play");
   const riddle = issue.riddle_text || seedIssue.riddle_text || "猫大师今天只眯着眼，不肯把谜面说完整。";
   const shop = getShopById(seedIssue.shop_id || issue.shop_id);
   els.riddleBox.textContent = `当前心结：${seedIssue.title}\n${riddle}\n去 ${shop?.name || seedIssue.shop_name} 选择两味食材献祭。`;
@@ -288,6 +339,7 @@ function submitSelection() {
 }
 
 function showResult(result) {
+  state.screen = "result";
   els.overlay.style.display = "flex";
   els.foodResult.textContent = result.icon;
   els.foodName.textContent = result.title;
@@ -297,32 +349,31 @@ function showResult(result) {
 
 function retryCurrentIssue() {
   els.overlay.style.display = "none";
+  state.screen = "issue_play";
   resetSelection("已清空托盘，可以重新选择两味食材。");
 }
 
 function restartGame() {
-  state.currentIssueId = null;
-  state.currentSeedIssueId = null;
-  state.selectedIngredientIds = [];
-  els.overlay.style.display = "none";
-  els.startScreen.style.display = "flex";
-  els.riddleBox.textContent = "选一个你此刻的心结，猫大师才肯开口。";
-  els.feedback.textContent = "";
-  els.shopTabs.innerHTML = "";
-  els.ingredients.innerHTML = "";
-  updateSelectedTray();
+  showSeedSelection();
 }
 
 async function init() {
   try {
+    setScreen("opening");
     state.data = await loadGameData();
     renderIssueButtons();
     updateSelectedTray();
+    els.enterDoorBtn.disabled = false;
+    els.openingStatus.textContent = "雨还在下，门已经虚掩。";
+    els.enterDoorBtn.addEventListener("click", startIntro);
+    els.catIntroScreen.addEventListener("click", continueIntro);
     els.submitBtn.addEventListener("click", submitSelection);
     els.retryBtn.addEventListener("click", retryCurrentIssue);
     els.restartBtn.addEventListener("click", restartGame);
   } catch (error) {
     console.error(error);
+    els.enterDoorBtn.disabled = true;
+    els.openingStatus.textContent = "猫大师今天打烊了，CSV 编译数据没加载出来。";
     els.riddleBox.textContent = "猫大师今天打烊了，CSV 编译数据没加载出来。请先运行 node scripts/compile-csv-to-runtime.js。";
   }
 }

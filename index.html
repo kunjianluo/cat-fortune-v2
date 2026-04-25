@@ -7,6 +7,31 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <section id="opening-screen" class="opening-screen" aria-labelledby="opening-title">
+    <div class="rain-layer" aria-hidden="true"></div>
+    <div class="street-silhouette" aria-hidden="true">
+      <div class="shop-block shop-block-left"></div>
+      <div class="shop-block shop-block-center"></div>
+      <div class="shop-block shop-block-right"></div>
+    </div>
+    <div class="opening-content">
+      <div class="neon-kicker">深夜 · 雨街 · 占卜铺</div>
+      <h1 id="opening-title" class="neon-title">大馋猫：深夜占卜</h1>
+      <button id="enter-door-btn" class="door-btn" type="button" disabled>[ 推门而入 ]</button>
+      <div id="opening-status" class="opening-status" aria-live="polite">正在加载猫大师的菜单……</div>
+    </div>
+  </section>
+
+  <section id="cat-intro-screen" class="cat-intro-screen" aria-labelledby="intro-dialogue" hidden>
+    <div class="intro-stage">
+      <div class="intro-cat" aria-hidden="true">🐱</div>
+      <div class="intro-dialogue-box">
+        <p id="intro-dialogue">（哈欠）...又是这个点，又是这种味道。</p>
+        <button id="intro-continue-btn" class="intro-continue-btn" type="button">继续</button>
+      </div>
+    </div>
+  </section>
+
   <div id="header">
     <h2>大馋猫：深夜占卜</h2>
     <div class="header-subtitle">选一个你此刻的心结</div>

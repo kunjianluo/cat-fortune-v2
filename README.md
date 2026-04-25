@@ -57,13 +57,15 @@ The compile step prints the runtime report, including seed issue count, full iss
 
 Implemented now:
 
+- Lightweight opening cover with a dark rainy street mood, neon title, and `[ 推门而入 ]` entry button
+- Short cat master intro using the 0424 dialogue lines before seed selection begins
 - Start from five V1 seed 心结, without showing internal Q ids to the player
 - Resolve the selected seed to its full issue by `issue_id`
 - Show the available riddle, mapped shop, playable ingredients, success wisdom, half-success hints, failure slip, retry, and another-issue loop
 
 Intentionally left as future V2 hooks:
 
-- Full opening animation
+- Full opening animation, door curtain transition, and real audio/BGM
 - Card-selection animation
 - Complete three-shop street scene
 - Collection book UI
