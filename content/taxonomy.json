@@ -1,0 +1,80 @@
+{
+  "categories": [
+    {
+      "id": "career-study",
+      "name": "职场与学业",
+      "order": 1,
+      "children": [
+        {
+          "id": "performance-anxiety",
+          "name": "绩效焦虑",
+          "order": 1,
+          "issues": []
+        },
+        {
+          "id": "peer-pressure-envy",
+          "name": "嫉妒/同辈压力",
+          "order": 2,
+          "issues": []
+        },
+        {
+          "id": "self-doubt",
+          "name": "自我怀疑",
+          "order": 3,
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "relationships",
+      "name": "关系与亲密",
+      "order": 2,
+      "children": [
+        {
+          "id": "ambiguous-relationship",
+          "name": "暧昧拉扯",
+          "order": 1,
+          "issues": []
+        },
+        {
+          "id": "boundary-fatigue",
+          "name": "边界疲惫",
+          "order": 2,
+          "issues": []
+        },
+        {
+          "id": "loneliness",
+          "name": "孤独感",
+          "order": 3,
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "self-mood",
+      "name": "自我与情绪",
+      "order": 3,
+      "children": [
+        {
+          "id": "late-night-overthinking",
+          "name": "深夜内耗",
+          "order": 1,
+          "issues": []
+        },
+        {
+          "id": "decision-paralysis",
+          "name": "选择困难",
+          "order": 2,
+          "issues": []
+        },
+        {
+          "id": "energy-low",
+          "name": "能量低电量",
+          "order": 3,
+          "issues": []
+        }
+      ]
+    }
+  ]
+}
+

@@ -1,0 +1,14 @@
+{
+  "failure_penalties": [
+    {
+      "id": "nonsense-slip",
+      "name": "猫咪废话签",
+      "weight": 50,
+      "return_mode": "must_close",
+      "ui_type": "modal_slip",
+      "requires_manual_close": true,
+      "timeout_ms": null
+    }
+  ]
+}
+

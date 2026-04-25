@@ -1,0 +1,5 @@
+{
+  "_comment": "Expected fields: id, title, category_lv1_id, category_lv2_id, shop_id, recipe, food_name, riddle_text, success_wisdom_id, half_success_hint_id, special_case, is_live, order.",
+  "issues": []
+}
+
