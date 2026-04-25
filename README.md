@@ -36,6 +36,12 @@ python3 -m http.server 4173
 
 Then open `http://localhost:4173`.
 
+## Playable Lite Release
+
+The current version is a playable-lite release, not the full 0424 PRD implementation yet. The default experience starts from the five V1 seed issues, while the full 40-issue dataset remains available in `content/runtime-data.json` for future expansion.
+
+Release notes are in `docs/release-v2-playable-lite.md`.
+
 ## Validation
 
 These scripts require Node.js and use only built-in Node modules.
